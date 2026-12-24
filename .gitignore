@@ -40,3 +40,4 @@ __pycache__/
 
 # Other
 .omo/
+.skills/*
