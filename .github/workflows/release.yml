@@ -24,9 +24,11 @@ jobs:
           fetch-depth: 0
 
       - name: Build all templates
-        uses: xu-cheng/texlive-action/full@v2
+        uses: xu-cheng/texlive-action@v3
         with:
-          run: make all
+          run: |
+            apk add --no-cache make font-noto-cjk
+            make all
 
       - name: Validate PDFs
         shell: bash

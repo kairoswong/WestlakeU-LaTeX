@@ -5,6 +5,25 @@ All notable changes to the WestlakeU-LaTeX templates are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [v1.0.2] — 2026-12-25
+
+### Added
+- Added a repository-level `.latexmkrc` with XeLaTeX, output directory, SyncTeX, and fail-fast defaults
+- Added Bash and PowerShell smoke tests that build all four templates and validate PDFs, page counts, and LaTeX logs
+- Added a GitHub Actions build matrix for all four templates with TeX Live latest and a package list in `.github/tl_packages`
+- Added a GitHub Actions release workflow that builds all templates, validates PDFs, and publishes source archives with checksums
+- Added citation metadata, contribution and conduct guides, issue forms, and a pull request template
+- Added a license badge to `README.md` and `README.zh.md`, and smoke-test instructions to `README.zh.md`
+
+### Changed
+- Updated the project structure sections in `README.md` and `README.zh.md` to include `tests/`, `.github/`, and `.latexmkrc`
+- Normalized the preview table formatting in `README.md`
+
+### Fixed
+- Fixed the PowerShell build script path typo in `CONTRIBUTING.md`
+- Fixed missing preview images in the `README.zh.md` template table
+
+
 ## [v1.0.1] — 2026-06-01
 
 ### Added
