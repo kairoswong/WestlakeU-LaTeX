@@ -1,5 +1,7 @@
 # WestlakeU-LaTeX
 
+[![License](https://img.shields.io/badge/license-LPPL--1.3c-blue)](LICENSE)
+
 简体中文 | [English](README.md)
 
 本仓库提供用于制作西湖大学相关文档的 LaTeX 模板。模板支持自定义，可帮助你在各类常用学术文档中保持统一、专业的视觉效果。
@@ -9,10 +11,10 @@
 
 |      模板      | 预览 |
 | :---------------: | :----: |
-|  **📊 Beamer**  |      |
-| **✉️ Letter** |      |
-| **🖼️ Poster** |      |
-|  **📄 Report**  |      |
+| **📊 Beamer** | <img src="assets/preview/beamer.jpg" width="50%" /> |
+| **✉️ Letter** | <img src="assets/preview/letter.jpg" width="50%" /> |
+| **🖼️ Poster** | <img src="assets/preview/poster.jpg" width="50%" /> |
+| **📝 Report** | <img src="assets/preview/report.jpg" width="50%" /> |
 
 ## 项目结构
 
@@ -27,6 +29,9 @@ WestlakeU-LaTeX/
 ├── style/            # 共享样式文件（.sty）
 ├── scripts/          # 构建辅助脚本
 ├── assets/           # 徽标、图片和预览图
+├── tests/            # 跨平台冒烟测试
+├── .github/          # CI 工作流、TeX 依赖和社区模板
+├── .latexmkrc        # 共享的 XeLaTeX 与 latexmk 默认配置
 ├── Makefile          # 主要构建入口（Linux/macOS）
 └── CHANGELOG.md      # 版本更新记录
 ```
@@ -55,6 +60,16 @@ make help     # 显示全部构建目标
 ```
 
 `scripts/` 中同样提供了原始构建脚本：在 Windows PowerShell 中使用 `.\scripts\build.ps1`，在 Bash 中使用 `./scripts/build.sh`。生成的 PDF 会保存在 `output/` 目录中，临时构建文件保存在 `.build/` 目录中。
+
+运行冒烟测试可构建全部四个模板，并检查 PDF、页数和日志。测试需要 Poppler 提供的 `pdfinfo`。
+
+```bash
+bash tests/smoke.sh
+```
+
+```powershell
+.\tests\smoke.ps1
+```
 
 ## 模板使用
 
