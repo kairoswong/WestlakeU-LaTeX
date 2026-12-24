@@ -5,16 +5,17 @@
 # Usage:
 #   ./build.sh              # Build all templates
 #   ./build.sh report       # Build only report
-#   ./build.sh cover        # Build only cover letter
+#   ./build.sh letter       # Build only letter
 #   ./build.sh beamer       # Build only beamer
 #   ./build.sh poster       # Build only poster
 #   ./build.sh clean        # Remove auxiliary files
+#   ./build.sh help         # Show this usage message
 #
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BUILD_DIR="${SCRIPT_DIR}/scripts/.build"
+BUILD_DIR="${SCRIPT_DIR}/.build"
 
 # ---------- LaTeX compilation settings ----------
 LATEXMK_OPTS=(
@@ -31,6 +32,25 @@ info()  { echo -e "\033[1;34m[INFO]\033[0m  $*"; }
 ok()    { echo -e "\033[1;32m[OK]\033[0m    $*"; }
 warn()  { echo -e "\033[1;33m[WARN]\033[0m  $*" >&2; }
 err()   { echo -e "\033[1;31m[ERROR]\033[0m $*" >&2; }
+
+usage() {
+    cat <<'EOF'
+Usage: ./scripts/build.sh [all | report | letter | beamer | poster | clean | help]
+
+Targets:
+  all       Build all templates (default)
+  report    Build report template
+  letter    Build letter template
+  beamer    Build beamer presentation
+  poster    Build poster
+  clean     Remove auxiliary files and build artifacts
+  help      Show this usage message
+
+Outputs:
+  PDFs: output/
+  Intermediate files: .build/
+EOF
+}
 
 # ---------- Check prerequisites ----------
 check_prerequisites() {
@@ -131,8 +151,11 @@ main() {
         clean)
             clean
             ;;
+        help)
+            usage
+            ;;
         *)
-            echo "Usage: $0 [all | report | letter | beamer | poster | clean]"
+            usage >&2
             exit 1
             ;;
     esac
