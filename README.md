@@ -1,5 +1,7 @@
 # WestlakeU-LaTeX
 
+[简体中文](README.zh.md) | English
+
 This repository contains LaTeX templates for creating documents related to Westlake University. The templates are designed to be user-friendly and customizable, helping you maintain a consistent and professional look across common academic documents.
 
 ## Preview
