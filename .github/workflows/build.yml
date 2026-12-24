@@ -1,0 +1,39 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build ${{ matrix.template }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        template:
+          - report
+          - letter
+          - beamer
+          - poster
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build template
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: src/${{ matrix.template }}/main.tex
+          working_directory: .
+          texlive_version: latest
+          latexmk_use_xelatex: true
+          extra_system_packages: fonts-noto-cjk
