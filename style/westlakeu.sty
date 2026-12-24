@@ -5,12 +5,12 @@
 %% Part 0 - Utility macros
 %% ===================================================================
 %%
-%%   \wl@error{msg}   -- fatal error, halts compilation
+%%   \wl@error{msg}{help} -- fatal error with remediation help
 %%   \wl@warning{msg} -- warning, continues
 %%   \wl@info{msg}    -- debug info printed to terminal
 %% ===================================================================
 
-\newcommand\wl@error[1]{\PackageError{westlakeu}{#1}{}}
+\newcommand\wl@error[2]{\PackageError{westlakeu}{#1}{#2}}
 \newcommand\wl@warning[1]{\PackageWarning{westlakeu}{#1}}
 \newcommand\wl@info[1]{\typeout{Package westlakeu Info: #1}}
 
@@ -20,12 +20,14 @@
 \newcommand\wl@once[1]{%
   \expandafter\def\csname #1\endcsname{%
     \wl@error{\protect\csname #1\endcsname\space can only be used once}%
+      {Remove the duplicate call or keep only the intended value.}%
   }%
 }
 
 %% ---- LaTeX kernel version check ----
 \@ifl@t@r\fmtversion{2021/11/15}{}{
-  \wl@error{TeX Live 2021 or later is required for WestlakeU-LaTeX}
+  \wl@error{TeX Live 2021 or later is required for WestlakeU-LaTeX}%
+    {Install TeX Live 2021 or later and rebuild the document.}
 }
 
 %% ---- Engine detection ----
@@ -37,27 +39,33 @@
 \ifluatex\wl@xetextrue\fi
 
 \ifwl@xetex\else
-  \wl@error{XeLaTeX or LuaLaTeX is required. Please use xelatex or lualatex.}
+  \wl@error{XeLaTeX or LuaLaTeX is required. Please use xelatex or lualatex.}%
+    {Compile with xelatex or lualatex.}
 \fi
 
 %% ---- Package conflict declaration ----
 %%
-%%   \wl@package@conflict{<existing>}{<loaded-later>}
+%%   \wl@package@conflict{<existing>}{<loaded-later>}{<severity>}{<help>}
 %%
 %%   Registers a check that detects if <loaded-later> has been loaded
-%%   alongside <existing>, and issues a fatal error.  The check runs
-%%   at \begin{document} when all packages are guaranteed to be loaded.
+%%   alongside <existing>, and reports an error or warning.  The check
+%%   runs at \begin{document} when all packages are guaranteed to be loaded.
+%%   <severity> must be either "error" or "warning".
 %%
-%%   Both arguments are package names as given to \usepackage.
+%%   The package arguments are names as given to \usepackage.
 %%
 %%   Usage:
-%%     \wl@package@conflict{biblatex}{natbib}
+%%     \wl@package@conflict{biblatex}{natbib}{error}{Remove natbib.}
 %%
-\newcommand\wl@package@conflict[2]{%
+\newcommand\wl@package@conflict[4]{%
   \AtBeginDocument{%
     \@ifpackageloaded{#1}{%
       \@ifpackageloaded{#2}{%
-        \wl@error{The "#2" package is incompatible with "#1"}%
+        \ifstrequal{#3}{warning}{%
+          \wl@warning{The "#2" package may be incompatible with "#1"}%
+        }{%
+          \wl@error{The "#2" package is incompatible with "#1"}{#4}%
+        }%
       }{}%
     }{}%
   }%
@@ -67,6 +75,7 @@
 %% Part 1 - Core packages
 %% ===================================================================
 
+\RequirePackage{etoolbox}
 \RequirePackage{graphicx}
 \RequirePackage{xcolor}
 \RequirePackage{hyperref}
@@ -377,18 +386,18 @@
 %% ===================================================================
 
 %% ---- unicode-math vs legacy math font packages ----
-\wl@package@conflict{unicode-math}{amsfonts}%
-\wl@package@conflict{unicode-math}{amssymb}%
-\wl@package@conflict{unicode-math}{amsmath}%
+\wl@package@conflict{unicode-math}{amsfonts}{error}%
+  {Remove amsfonts or avoid loading unicode-math in the same document.}%
+\wl@package@conflict{unicode-math}{amssymb}{error}%
+  {Remove amssymb or avoid loading unicode-math in the same document.}%
 
 %% ---- Bibliography system conflicts ----
-\wl@package@conflict{biblatex}{natbib}%
-\wl@package@conflict{biblatex}{bibunits}%
-\wl@package@conflict{biblatex}{chapterbib}%
-
-%% ---- Hyperref vs. packages that break it ----
-\wl@package@conflict{hyperref}{cite}%
-\wl@package@conflict{hyperref}{natbib}%
+\wl@package@conflict{biblatex}{natbib}{error}%
+  {Remove natbib; biblatex provides its own citation commands and natbib compatibility.}%
+\wl@package@conflict{biblatex}{bibunits}{error}%
+  {Remove bibunits or use only one bibliography package.}%
+\wl@package@conflict{biblatex}{chapterbib}{error}%
+  {Remove chapterbib or use only one bibliography package.}%
 
 %% ===================================================================
 %% Part 8 - Code listing style
