@@ -1,0 +1,56 @@
+name: Feature request
+description: Suggest a new template capability or build improvement.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the use case before proposing an implementation so contributors can evaluate the impact on the existing templates.
+
+  - type: dropdown
+    id: template
+    attributes:
+      label: Affected template
+      options:
+        - report
+        - letter
+        - beamer
+        - poster
+        - Shared style or build tooling
+        - New template
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: What document, workflow, or problem should this feature support?
+      placeholder: Describe the task and why the current templates do not cover it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the expected behavior, interface, or output you would like.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Describe any workarounds or alternative approaches.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checks
+      options:
+        - label: I searched existing issues for a similar request.
+          required: true
