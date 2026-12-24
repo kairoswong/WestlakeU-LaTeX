@@ -34,5 +34,9 @@ ctan/**/*.pdf
 .DS_Store
 Thumbs.db
 
+# Python bytecode (assets/logo/*.py helper scripts)
+__pycache__/
+*.pyc
+
 # Other
 .omo/
