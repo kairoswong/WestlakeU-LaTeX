@@ -1,0 +1,85 @@
+name: Bug report
+description: Report a build failure, rendering problem, or other incorrect behavior.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem. Include the exact build command and relevant log output so the issue can be reproduced.
+
+  - type: dropdown
+    id: template
+    attributes:
+      label: Affected template
+      options:
+        - report
+        - letter
+        - beamer
+        - poster
+        - Shared style or build tooling
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem description
+      description: What happened, and what did you expect to happen?
+      placeholder: Describe the incorrect behavior and how to reproduce it.
+    validations:
+      required: true
+
+  - type: input
+    id: command
+    attributes:
+      label: Build command
+      placeholder: "For example: ./scripts/build.sh report"
+    validations:
+      required: true
+
+  - type: input
+    id: operating-system
+    attributes:
+      label: Operating system
+      placeholder: "For example: Windows 11, Ubuntu 24.04, or macOS 15"
+    validations:
+      required: true
+
+  - type: input
+    id: tex-distribution
+    attributes:
+      label: TeX distribution and version
+      placeholder: "For example: TeX Live 2025"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: engine
+    attributes:
+      label: LaTeX engine
+      options:
+        - XeLaTeX
+        - LuaLaTeX
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: Paste the error excerpt and the surrounding lines from `main.log`.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checks
+      options:
+        - label: I searched existing issues for the same problem.
+          required: true
+        - label: I am using the latest version of the templates.
+          required: true

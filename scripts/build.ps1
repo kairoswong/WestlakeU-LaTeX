@@ -1,5 +1,5 @@
 param(
-    [ValidateSet("all", "report", "letter", "beamer", "poster", "clean")]
+    [ValidateSet("all", "report", "letter", "beamer", "poster", "clean", "help")]
     [string]$Target = "all"
 )
 
@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop"
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $ScriptDir = (Get-Item $ScriptDir).Parent.FullName
-$BuildDir = Join-Path $ScriptDir "scripts\.build"
+$BuildDir = Join-Path $ScriptDir ".build"
 
 $LatexmkOptions = @(
     "-xelatex",
@@ -21,6 +21,23 @@ $LatexmkOptions = @(
 function Write-Info($Message) { Write-Host "[INFO]  $Message" -ForegroundColor Blue }
 function Write-Ok($Message) { Write-Host "[OK]    $Message" -ForegroundColor Green }
 function Write-Warn($Message) { Write-Warning $Message }
+
+function Show-Usage {
+    Write-Host "Usage: .\scripts\build.ps1 [all | report | letter | beamer | poster | clean | help]"
+    Write-Host ""
+    Write-Host "Targets:"
+    Write-Host "  all       Build all templates (default)"
+    Write-Host "  report    Build report template"
+    Write-Host "  letter    Build letter template"
+    Write-Host "  beamer    Build beamer presentation"
+    Write-Host "  poster    Build poster"
+    Write-Host "  clean     Remove auxiliary files and build artifacts"
+    Write-Host "  help      Show this usage message"
+    Write-Host ""
+    Write-Host "Outputs:"
+    Write-Host "  PDFs: output/"
+    Write-Host "  Intermediate files: .build/"
+}
 
 function Test-Prerequisites {
     $latexmk = Get-Command latexmk -ErrorAction SilentlyContinue
@@ -126,5 +143,8 @@ switch ($Target) {
     }
     "clean" {
         Clean
+    }
+    "help" {
+        Show-Usage
     }
 }

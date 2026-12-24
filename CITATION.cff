@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use these templates in your work, please cite this repository."
+type: software
+title: "WestlakeU-LaTeX"
+abstract: "LaTeX templates for academic documents related to Westlake University."
+version: 1.0.1
+date-released: 2026-06-01
+authors:
+  - alias: kairoswong
+    email: kairoswong@westlake.edu.cn
+repository-code: "https://github.com/kairoswong/WestlakeU-LaTeX"
+license: LPPL-1.3c

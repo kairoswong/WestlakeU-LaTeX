@@ -7,12 +7,26 @@
 %%
 %%   \wl@error{msg}{help} -- fatal error with remediation help
 %%   \wl@warning{msg} -- warning, continues
-%%   \wl@info{msg}    -- debug info printed to terminal
+%%   \wl@info{msg} -- debug info, printed only with the verbose option
+%%   \wl@deprecated{old}{new}{version} -- deprecation warning
 %% ===================================================================
+
+\newif\ifwl@verbose
+\DeclareOption{verbose}{\wl@verbosetrue}
+\ProcessOptions\relax
 
 \newcommand\wl@error[2]{\PackageError{westlakeu}{#1}{#2}}
 \newcommand\wl@warning[1]{\PackageWarning{westlakeu}{#1}}
-\newcommand\wl@info[1]{\typeout{Package westlakeu Info: #1}}
+\newcommand\wl@info[1]{%
+  \ifwl@verbose
+    \typeout{Package westlakeu Info: #1}%
+  \fi
+}
+\newcommand\wl@deprecated[3]{%
+  \PackageWarning{westlakeu}{%
+    \protect#1 is deprecated since version #3; use \protect#2 instead%
+  }%
+}
 
 %% ---- Once-only command guard ----
 %% After a command has been used once, replace it with an error so that

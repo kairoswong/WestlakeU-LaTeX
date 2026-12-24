@@ -1,0 +1,101 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build all templates
+        uses: xu-cheng/texlive-action@v3
+        with:
+          run: |
+            apk add --no-cache make font-noto-cjk
+            make all
+
+      - name: Validate PDFs
+        shell: bash
+        run: |
+          set -euo pipefail
+          for template in report letter beamer poster; do
+            pdf="output/${template}.pdf"
+            test -s "${pdf}"
+
+            if command -v pdfinfo >/dev/null 2>&1; then
+              pages="$(pdfinfo "${pdf}" | awk '/^Pages:/ {print $2}')"
+              test "${pages:-0}" -gt 0
+            fi
+          done
+
+      - name: Extract release notes from CHANGELOG
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+
+          tag = os.environ["RELEASE_TAG"]
+          version = tag[1:] if tag.startswith("v") else tag
+          changelog = open("CHANGELOG.md", encoding="utf-8").read()
+          pattern = re.compile(
+              rf"^## \[(?:v)?{re.escape(version)}\][^\n]*\n.*?(?=^## \[|\Z)",
+              re.MULTILINE | re.DOTALL,
+          )
+          match = pattern.search(changelog)
+          if match is None:
+              sys.exit(
+                  f"CHANGELOG.md does not contain a section for release tag '{tag}'."
+              )
+
+          with open("dist/release-notes.md", "w", encoding="utf-8") as output:
+              output.write(match.group(0).strip() + "\n")
+          PY
+
+      - name: Prepare release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          git archive \
+            --format=zip \
+            --prefix="WestlakeU-LaTeX-${GITHUB_REF_NAME}/" \
+            --output="dist/WestlakeU-LaTeX-${GITHUB_REF_NAME}-source.zip" \
+            HEAD
+          (
+            cd dist
+            sha256sum *.zip > SHA256SUMS
+          )
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+          body_path: dist/release-notes.md
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          fail_on_unmatched_files: true
+          files: |
+            dist/*.zip
+            dist/SHA256SUMS

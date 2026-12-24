@@ -1,8 +1,13 @@
 # WestlakeU-LaTeX
 
+[![License](https://img.shields.io/badge/license-LPPL--1.3c-blue)](LICENSE)
+
+[简体中文](README.zh.md) | English
+
 This repository contains LaTeX templates for creating documents related to Westlake University. The templates are designed to be user-friendly and customizable, helping you maintain a consistent and professional look across common academic documents.
 
 ## Preview
+
 
 | Template | Preview |
 |:--------:|:-------:|
@@ -24,6 +29,9 @@ WestlakeU-LaTeX/
 ├── style/            # Shared style files (.sty)
 ├── scripts/          # Build helper scripts
 ├── assets/           # Logos, images, and previews
+├── tests/            # Cross-platform smoke tests
+├── .github/          # CI workflow, TeX dependencies, and community templates
+├── .latexmkrc        # Shared XeLaTeX and latexmk defaults
 ├── Makefile          # Primary build entry (Linux/macOS)
 └── CHANGELOG.md      # Release notes
 ```
