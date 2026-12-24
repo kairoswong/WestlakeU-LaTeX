@@ -36,4 +36,4 @@ jobs:
           working_directory: .
           texlive_version: latest
           latexmk_use_xelatex: true
-          extra_system_packages: fonts-noto-cjk
+          extra_system_packages: font-noto-cjk
