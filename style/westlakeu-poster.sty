@@ -118,12 +118,12 @@
 \newlength{\maxlogowidth}    \setlength{\maxlogowidth}{0cm}
 
 \newcommand{\logoright}[1]{%
-  \newcommand{\insertlogoright}{#1}%
+  \def\insertlogoright{#1}%
   \settowidth{\logorightwidth}{\insertlogoright}%
   \addtolength{\logorightwidth}{2cm}%
   \setlength{\maxlogowidth}{\maxof{\logoleftwidth}{\logorightwidth}}}
 \newcommand{\logoleft}[1]{%
-  \newcommand{\insertlogoleft}{#1}%
+  \def\insertlogoleft{#1}%
   \settowidth{\logoleftwidth}{\insertlogoleft}%
   \addtolength{\logoleftwidth}{2cm}%
   \setlength{\maxlogowidth}{\maxof{\logoleftwidth}{\logorightwidth}}}

@@ -139,6 +139,7 @@
   \end{textblock*}
   
   % Background image strip at bottom
+  \ifx\@titleimage\empty\else
   \begin{textblock*}{\paperwidth}(1mm,48.0mm)
     \begin{overpic}[width=158mm,height=38.0mm]{\@titleimage}
       \put(0,0){\begin{pgfpicture}{0mm}{0mm}{2mm}{2mm}
@@ -152,6 +153,7 @@
       \end{pgfpicture}}
     \end{overpic}
   \end{textblock*}%
+  \fi
 }
 
 %% ---- 5.3  Slide background (rounded white card) ----
