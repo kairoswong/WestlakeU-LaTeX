@@ -1,0 +1,4 @@
+\documentclass{article}
+\usepackage{westlakeu}
+\wlsetup{poster={columns=0}}
+\begin{document}This test records the invalid-column diagnostic.\end{document}

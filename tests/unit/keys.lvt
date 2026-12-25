@@ -1,0 +1,6 @@
+\documentclass{article}
+\usepackage{westlakeu}
+\typeout{WL-DEFAULTS=\wlvalue{info/school}|\wlvalue{style/theme}|\wlvalue{poster/columns}}
+\wlsetup{info={name={Student},title={Title}},report={type=lab},letter={sender={Student},recipient={Professor}}}
+\typeout{WL-KEYS=\wlvalue{info/name}|\wlvalue{report/type}|\wlvalue{letter/recipient}}
+\begin{document}OK\end{document}
