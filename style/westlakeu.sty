@@ -32,6 +32,7 @@
 %% After a command has been used once, replace it with an error so that
 %% accidental second calls are caught early.
 \newcommand\wl@once[1]{%
+  \wl@deprecated{\wl@once}{\wlsetup}{1.1}%
   \expandafter\def\csname #1\endcsname{%
     \wl@error{\protect\csname #1\endcsname\space can only be used once}%
       {Remove the duplicate call or keep only the intended value.}%
@@ -345,6 +346,13 @@
 \RequirePackage{expl3}
 \ExplSyntaxOn
 \prop_new:N \g_wl_config_prop
+\prop_new:N \g_wl_config_set_prop
+\msg_new:nnn {westlakeu} {duplicate-key} { Configuration~key~'#1'~may~only~be~set~once. }
+\cs_new_protected:Npn \wl_config_once:nn #1#2 {
+  \prop_if_in:NnTF \g_wl_config_set_prop {#1}
+    { \msg_error:nnn {westlakeu} {duplicate-key} {#1} }
+    { \prop_gput:Nnn \g_wl_config_set_prop {#1} {true} #2 }
+}
 \msg_new:nnn { westlakeu } { invalid-columns } { Poster~columns~must~be~a~positive~integer;~got~'#1'. }
 \prop_gput:Nnn \g_wl_config_prop {info/name} {}
 \prop_gput:Nnn \g_wl_config_prop {info/id} {}
@@ -381,6 +389,15 @@
 \prop_gput:Nnn \g_wl_config_prop {thesis/degree} {bachelor}
 \prop_gput:Nnn \g_wl_config_prop {thesis/type} {thesis}
 \prop_gput:Nnn \g_wl_config_prop {thesis/anonymize} {false}
+\prop_gput:Nnn \g_wl_config_prop {style/assetdir} {assets}
+\prop_gput:Nnn \g_wl_config_prop {beamer/titleimage} {}
+\prop_gput:Nnn \g_wl_config_prop {beamer/supervisor} {}
+\prop_gput:Nnn \g_wl_config_prop {poster/footer} {}
+\prop_gput:Nnn \g_wl_config_prop {letter/street} {}
+\prop_gput:Nnn \g_wl_config_prop {letter/city} {}
+\prop_gput:Nnn \g_wl_config_prop {letter/country} {}
+\prop_gput:Nnn \g_wl_config_prop {letter/zip} {}
+\prop_gput:Nnn \g_wl_config_prop {letter/signature} {}
 \ifwl@verbose \prop_gput:Nnn \g_wl_config_prop {style/verbose} {true} \fi
 \prop_gput:Nnx \g_wl_config_prop {style/theme} {\wl@color@theme}
 \keys_define:nn {westlakeu} {
@@ -393,118 +410,203 @@
   thesis .code:n = { \keys_set:nn {westlakeu/thesis} {#1} },
 }
 \keys_define:nn {westlakeu/info} {
-  name .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/name} {#1} },
-  id .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/id} {#1} },
-  school .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/school} {#1} },
-  department .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/department} {#1} },
-  email .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/email} {#1} },
-  title .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/title} {#1} },
-  subtitle .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/subtitle} {#1} },
-  date .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/date} {#1} },
+  name .code:n = { \wl_config_once:nn {info/name} { \prop_gput:Nnn \g_wl_config_prop {info/name} {#1} } },
+  name .value_required:n = true,
+  id .code:n = { \wl_config_once:nn {info/id} { \prop_gput:Nnn \g_wl_config_prop {info/id} {#1} } },
+  id .value_required:n = true,
+  school .code:n = { \wl_config_once:nn {info/school} { \prop_gput:Nnn \g_wl_config_prop {info/school} {#1} } },
+  school .value_required:n = true,
+  department .code:n = { \wl_config_once:nn {info/department} { \prop_gput:Nnn \g_wl_config_prop {info/department} {#1} } },
+  department .value_required:n = true,
+  email .code:n = { \wl_config_once:nn {info/email} { \prop_gput:Nnn \g_wl_config_prop {info/email} {#1} } },
+  email .value_required:n = true,
+  title .code:n = { \wl_config_once:nn {info/title} { \prop_gput:Nnn \g_wl_config_prop {info/title} {#1} } },
+  title .value_required:n = true,
+  subtitle .code:n = { \wl_config_once:nn {info/subtitle} { \prop_gput:Nnn \g_wl_config_prop {info/subtitle} {#1} } },
+  subtitle .value_required:n = true,
+  date .code:n = { \wl_config_once:nn {info/date} { \prop_gput:Nnn \g_wl_config_prop {info/date} {#1} } },
+  date .value_required:n = true,
 }
 \keys_define:nn {westlakeu/style} {
+  assetdir .code:n = { \wl_config_once:nn {style/assetdir} { \prop_gput:Nnn \g_wl_config_prop {style/assetdir} {#1} \wl@setassetdir{#1} } },
+  assetdir .value_required:n = true,
   fontset .choice:,
-  fontset/auto .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {auto} },
-  fontset/windows .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {windows} },
-  fontset/mac .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {mac} },
-  fontset/linux .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {linux} },
-  fontset/overleaf .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {overleaf} },
-  fontset/fandol .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {fandol} },
-  fontset/none .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {none} },
+  fontset .value_required:n = true,
+  fontset/auto .code:n = { \wl_config_once:nn {style/fontset} { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {auto} } },
+  fontset/windows .code:n = { \wl_config_once:nn {style/fontset} { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {windows} } },
+  fontset/mac .code:n = { \wl_config_once:nn {style/fontset} { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {mac} } },
+  fontset/linux .code:n = { \wl_config_once:nn {style/fontset} { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {linux} } },
+  fontset/overleaf .code:n = { \wl_config_once:nn {style/fontset} { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {overleaf} } },
+  fontset/fandol .code:n = { \wl_config_once:nn {style/fontset} { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {fandol} } },
+  fontset/none .code:n = { \wl_config_once:nn {style/fontset} { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {none} } },
   western .choice:,
-  western/auto .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/western} {auto} },
-  western/times .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/western} {times} },
-  western/libertinus .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/western} {libertinus} },
+  western .value_required:n = true,
+  western/auto .code:n = { \wl_config_once:nn {style/western} { \prop_gput:Nnn \g_wl_config_prop {style/western} {auto} } },
+  western/times .code:n = { \wl_config_once:nn {style/western} { \prop_gput:Nnn \g_wl_config_prop {style/western} {times} } },
+  western/libertinus .code:n = { \wl_config_once:nn {style/western} { \prop_gput:Nnn \g_wl_config_prop {style/western} {libertinus} } },
   cjk .choice:,
-  cjk/auto .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/cjk} {auto} },
-  cjk/yahei .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/cjk} {yahei} },
-  cjk/songti .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/cjk} {songti} },
-  cjk/noto .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/cjk} {noto} },
-  cjk/fandol .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/cjk} {fandol} },
+  cjk .value_required:n = true,
+  cjk/auto .code:n = { \wl_config_once:nn {style/cjk} { \prop_gput:Nnn \g_wl_config_prop {style/cjk} {auto} } },
+  cjk/yahei .code:n = { \wl_config_once:nn {style/cjk} { \prop_gput:Nnn \g_wl_config_prop {style/cjk} {yahei} } },
+  cjk/songti .code:n = { \wl_config_once:nn {style/cjk} { \prop_gput:Nnn \g_wl_config_prop {style/cjk} {songti} } },
+  cjk/noto .code:n = { \wl_config_once:nn {style/cjk} { \prop_gput:Nnn \g_wl_config_prop {style/cjk} {noto} } },
+  cjk/fandol .code:n = { \wl_config_once:nn {style/cjk} { \prop_gput:Nnn \g_wl_config_prop {style/cjk} {fandol} } },
   math .choice:,
-  math/auto .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/math} {auto} },
-  math/xits .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/math} {xits} },
-  math/stix2 .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/math} {stix2} },
-  math/libertinus .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/math} {libertinus} },
-  math/none .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/math} {none} },
+  math .value_required:n = true,
+  math/auto .code:n = { \wl_config_once:nn {style/math} { \prop_gput:Nnn \g_wl_config_prop {style/math} {auto} } },
+  math/xits .code:n = { \wl_config_once:nn {style/math} { \prop_gput:Nnn \g_wl_config_prop {style/math} {xits} } },
+  math/stix2 .code:n = { \wl_config_once:nn {style/math} { \prop_gput:Nnn \g_wl_config_prop {style/math} {stix2} } },
+  math/libertinus .code:n = { \wl_config_once:nn {style/math} { \prop_gput:Nnn \g_wl_config_prop {style/math} {libertinus} } },
+  math/none .code:n = { \wl_config_once:nn {style/math} { \prop_gput:Nnn \g_wl_config_prop {style/math} {none} } },
   theme .choice:,
-  theme/light .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/theme} {light} \wl@color@set{light} },
-  theme/dark .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/theme} {dark} \wl@color@set{dark} },
-  theme/print .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/theme} {print} \wl@color@set{print} },
+  theme .value_required:n = true,
+  theme/light .code:n = { \wl_config_once:nn {style/theme} { \prop_gput:Nnn \g_wl_config_prop {style/theme} {light} \wl@color@set{light} } },
+  theme/dark .code:n = { \wl_config_once:nn {style/theme} { \prop_gput:Nnn \g_wl_config_prop {style/theme} {dark} \wl@color@set{dark} } },
+  theme/print .code:n = { \wl_config_once:nn {style/theme} { \prop_gput:Nnn \g_wl_config_prop {style/theme} {print} \wl@color@set{print} } },
   anonymize .choice:,
-  anonymize/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/anonymize} {true} },
-  anonymize/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/anonymize} {false} },
+  anonymize .value_required:n = true,
+  anonymize/true .code:n = { \wl_config_once:nn {style/anonymize} { \prop_gput:Nnn \g_wl_config_prop {style/anonymize} {true} \gdef\wl@anonymize{true} } },
+  anonymize/false .code:n = { \wl_config_once:nn {style/anonymize} { \prop_gput:Nnn \g_wl_config_prop {style/anonymize} {false} \gdef\wl@anonymize{false} } },
   draft .choice:,
-  draft/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/draft} {true} },
-  draft/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/draft} {false} },
+  draft .value_required:n = true,
+  draft/true .code:n = { \wl_config_once:nn {style/draft} { \prop_gput:Nnn \g_wl_config_prop {style/draft} {true} \gdef\wl@draft{true} } },
+  draft/false .code:n = { \wl_config_once:nn {style/draft} { \prop_gput:Nnn \g_wl_config_prop {style/draft} {false} \gdef\wl@draft{false} } },
   print .choice:,
-  print/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/print} {true} },
-  print/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/print} {false} },
+  print .value_required:n = true,
+  print/true .code:n = { \wl_config_once:nn {style/print} { \prop_gput:Nnn \g_wl_config_prop {style/print} {true} \gdef\wl@print{true} } },
+  print/false .code:n = { \wl_config_once:nn {style/print} { \prop_gput:Nnn \g_wl_config_prop {style/print} {false} \gdef\wl@print{false} } },
   verbose .choice:,
-  verbose/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/verbose} {true} \wl@verbosetrue },
-  verbose/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/verbose} {false} \wl@verbosefalse },
+  verbose .value_required:n = true,
+  verbose/true .code:n = { \wl_config_once:nn {style/verbose} { \prop_gput:Nnn \g_wl_config_prop {style/verbose} {true} \wl@verbosetrue } },
+  verbose/false .code:n = { \wl_config_once:nn {style/verbose} { \prop_gput:Nnn \g_wl_config_prop {style/verbose} {false} \wl@verbosefalse } },
   links .choice:,
-  links/colored .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/links} {colored} \hypersetup{colorlinks=true,citecolor=blue,filecolor=blue,linkcolor=blue,urlcolor=blue} },
-  links/black .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/links} {black} \hypersetup{colorlinks=true,citecolor=black,filecolor=black,linkcolor=black,urlcolor=black} },
-  links/hidden .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/links} {hidden} \hypersetup{hidelinks} },
+  links .value_required:n = true,
+  links/colored .code:n = { \wl_config_once:nn {style/links} { \prop_gput:Nnn \g_wl_config_prop {style/links} {colored} \hypersetup{colorlinks=true,citecolor=blue,filecolor=blue,linkcolor=blue,urlcolor=blue} } },
+  links/black .code:n = { \wl_config_once:nn {style/links} { \prop_gput:Nnn \g_wl_config_prop {style/links} {black} \hypersetup{colorlinks=true,citecolor=black,filecolor=black,linkcolor=black,urlcolor=black} } },
+  links/hidden .code:n = { \wl_config_once:nn {style/links} { \prop_gput:Nnn \g_wl_config_prop {style/links} {hidden} \hypersetup{hidelinks} } },
 }
 \keys_define:nn {westlakeu/report} {
   type .choice:,
-  type/course .code:n = { \prop_gput:Nnn \g_wl_config_prop {report/type} {course} },
-  type/paper .code:n = { \prop_gput:Nnn \g_wl_config_prop {report/type} {paper} },
-  type/proposal .code:n = { \prop_gput:Nnn \g_wl_config_prop {report/type} {proposal} },
-  type/lab .code:n = { \prop_gput:Nnn \g_wl_config_prop {report/type} {lab} },
-  course .code:n = { \prop_gput:Nnn \g_wl_config_prop {report/course} {#1} },
-  instructor .code:n = { \prop_gput:Nnn \g_wl_config_prop {report/instructor} {#1} },
-  term .code:n = { \prop_gput:Nnn \g_wl_config_prop {report/term} {#1} },
+  type .value_required:n = true,
+  type/course .code:n = { \wl_config_once:nn {report/type} { \prop_gput:Nnn \g_wl_config_prop {report/type} {course} } },
+  type/paper .code:n = { \wl_config_once:nn {report/type} { \prop_gput:Nnn \g_wl_config_prop {report/type} {paper} } },
+  type/proposal .code:n = { \wl_config_once:nn {report/type} { \prop_gput:Nnn \g_wl_config_prop {report/type} {proposal} } },
+  type/lab .code:n = { \wl_config_once:nn {report/type} { \prop_gput:Nnn \g_wl_config_prop {report/type} {lab} } },
+  course .code:n = { \wl_config_once:nn {report/course} { \prop_gput:Nnn \g_wl_config_prop {report/course} {#1} } },
+  course .value_required:n = true,
+  instructor .code:n = { \wl_config_once:nn {report/instructor} { \prop_gput:Nnn \g_wl_config_prop {report/instructor} {#1} } },
+  instructor .value_required:n = true,
+  term .code:n = { \wl_config_once:nn {report/term} { \prop_gput:Nnn \g_wl_config_prop {report/term} {#1} } },
+  term .value_required:n = true,
 }
 \keys_define:nn {westlakeu/beamer} {
+  titleimage .code:n = { \wl_config_once:nn {beamer/titleimage} { \prop_gput:Nnn \g_wl_config_prop {beamer/titleimage} {#1} \gdef\@titleimage{#1} } },
+  titleimage .value_required:n = true,
+  supervisor .code:n = { \wl_config_once:nn {beamer/supervisor} { \prop_gput:Nnn \g_wl_config_prop {beamer/supervisor} {#1} \gdef\@supervisor{#1} } },
+  supervisor .value_required:n = true,
   aspectratio .choice:,
-  aspectratio/169 .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/aspectratio} {169} },
-  aspectratio/43 .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/aspectratio} {43} },
+  aspectratio .value_required:n = true,
+  aspectratio/169 .code:n = { \wl_config_once:nn {beamer/aspectratio} { \prop_gput:Nnn \g_wl_config_prop {beamer/aspectratio} {169} } },
+  aspectratio/43 .code:n = { \wl_config_once:nn {beamer/aspectratio} { \prop_gput:Nnn \g_wl_config_prop {beamer/aspectratio} {43} } },
   progress .choice:,
-  progress/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/progress} {true} },
-  progress/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/progress} {false} },
+  progress .value_required:n = true,
+  progress/true .code:n = { \wl_config_once:nn {beamer/progress} { \prop_gput:Nnn \g_wl_config_prop {beamer/progress} {true} } },
+  progress/false .code:n = { \wl_config_once:nn {beamer/progress} { \prop_gput:Nnn \g_wl_config_prop {beamer/progress} {false} } },
   sectionpage .choice:,
-  sectionpage/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/sectionpage} {true} },
-  sectionpage/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/sectionpage} {false} },
+  sectionpage .value_required:n = true,
+  sectionpage/true .code:n = { \wl_config_once:nn {beamer/sectionpage} { \prop_gput:Nnn \g_wl_config_prop {beamer/sectionpage} {true} } },
+  sectionpage/false .code:n = { \wl_config_once:nn {beamer/sectionpage} { \prop_gput:Nnn \g_wl_config_prop {beamer/sectionpage} {false} } },
   numbering .choice:,
-  numbering/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/numbering} {true} },
-  numbering/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/numbering} {false} },
+  numbering .value_required:n = true,
+  numbering/true .code:n = { \wl_config_once:nn {beamer/numbering} { \prop_gput:Nnn \g_wl_config_prop {beamer/numbering} {true} } },
+  numbering/false .code:n = { \wl_config_once:nn {beamer/numbering} { \prop_gput:Nnn \g_wl_config_prop {beamer/numbering} {false} } },
 }
 \keys_define:nn {westlakeu/poster} {
+  footer .code:n = { \wl_config_once:nn {poster/footer} { \prop_gput:Nnn \g_wl_config_prop {poster/footer} {#1} \gdef\insertfootercontent{#1} } },
+  footer .value_required:n = true,
   size .choice:,
-  size/a0 .code:n = { \prop_gput:Nnn \g_wl_config_prop {poster/size} {a0} },
-  size/a1 .code:n = { \prop_gput:Nnn \g_wl_config_prop {poster/size} {a1} },
-  size/a2 .code:n = { \prop_gput:Nnn \g_wl_config_prop {poster/size} {a2} },
+  size .value_required:n = true,
+  size/a0 .code:n = { \wl_config_once:nn {poster/size} { \prop_gput:Nnn \g_wl_config_prop {poster/size} {a0} } },
+  size/a1 .code:n = { \wl_config_once:nn {poster/size} { \prop_gput:Nnn \g_wl_config_prop {poster/size} {a1} } },
+  size/a2 .code:n = { \wl_config_once:nn {poster/size} { \prop_gput:Nnn \g_wl_config_prop {poster/size} {a2} } },
   orientation .choice:,
-  orientation/portrait .code:n = { \prop_gput:Nnn \g_wl_config_prop {poster/orientation} {portrait} },
-  orientation/landscape .code:n = { \prop_gput:Nnn \g_wl_config_prop {poster/orientation} {landscape} },
-  columns .code:n = { \regex_match:nnTF { \A [1-9][0-9]* \Z } {#1} { \prop_gput:Nnn \g_wl_config_prop {poster/columns} {#1} } { \msg_error:nnn {westlakeu} {invalid-columns} {#1} } },
+  orientation .value_required:n = true,
+  orientation/portrait .code:n = { \wl_config_once:nn {poster/orientation} { \prop_gput:Nnn \g_wl_config_prop {poster/orientation} {portrait} } },
+  orientation/landscape .code:n = { \wl_config_once:nn {poster/orientation} { \prop_gput:Nnn \g_wl_config_prop {poster/orientation} {landscape} } },
+  columns .code:n = { \wl_config_once:nn {poster/columns} { \regex_match:nnTF { \A [1-9][0-9]* \Z } {#1} { \prop_gput:Nnn \g_wl_config_prop {poster/columns} {#1} } { \msg_error:nnn {westlakeu} {invalid-columns} {#1} } } },
+  columns .value_required:n = true,
 }
 \keys_define:nn {westlakeu/letter} {
+  street .code:n = { \wl_config_once:nn {letter/street} { \prop_gput:Nnn \g_wl_config_prop {letter/street} {#1} } },
+  street .value_required:n = true,
+  city .code:n = { \wl_config_once:nn {letter/city} { \prop_gput:Nnn \g_wl_config_prop {letter/city} {#1} } },
+  city .value_required:n = true,
+  country .code:n = { \wl_config_once:nn {letter/country} { \prop_gput:Nnn \g_wl_config_prop {letter/country} {#1} } },
+  country .value_required:n = true,
+  zip .code:n = { \wl_config_once:nn {letter/zip} { \prop_gput:Nnn \g_wl_config_prop {letter/zip} {#1} } },
+  zip .value_required:n = true,
+  signature .code:n = { \wl_config_once:nn {letter/signature} { \prop_gput:Nnn \g_wl_config_prop {letter/signature} {#1} } },
+  signature .value_required:n = true,
   style .choice:,
-  style/formal .code:n = { \prop_gput:Nnn \g_wl_config_prop {letter/style} {formal} },
-  style/casual .code:n = { \prop_gput:Nnn \g_wl_config_prop {letter/style} {casual} },
-  sender .code:n = { \prop_gput:Nnn \g_wl_config_prop {letter/sender} {#1} },
-  recipient .code:n = { \prop_gput:Nnn \g_wl_config_prop {letter/recipient} {#1} },
+  style .value_required:n = true,
+  style/formal .code:n = { \wl_config_once:nn {letter/style} { \prop_gput:Nnn \g_wl_config_prop {letter/style} {formal} } },
+  style/casual .code:n = { \wl_config_once:nn {letter/style} { \prop_gput:Nnn \g_wl_config_prop {letter/style} {casual} } },
+  sender .code:n = { \wl_config_once:nn {letter/sender} { \prop_gput:Nnn \g_wl_config_prop {letter/sender} {#1} } },
+  sender .value_required:n = true,
+  recipient .code:n = { \wl_config_once:nn {letter/recipient} { \prop_gput:Nnn \g_wl_config_prop {letter/recipient} {#1} } },
+  recipient .value_required:n = true,
 }
 \keys_define:nn {westlakeu/thesis} {
   degree .choice:,
-  degree/bachelor .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/degree} {bachelor} },
-  degree/master .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/degree} {master} },
-  degree/phd .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/degree} {phd} },
+  degree .value_required:n = true,
+  degree/bachelor .code:n = { \wl_config_once:nn {thesis/degree} { \prop_gput:Nnn \g_wl_config_prop {thesis/degree} {bachelor} } },
+  degree/master .code:n = { \wl_config_once:nn {thesis/degree} { \prop_gput:Nnn \g_wl_config_prop {thesis/degree} {master} } },
+  degree/phd .code:n = { \wl_config_once:nn {thesis/degree} { \prop_gput:Nnn \g_wl_config_prop {thesis/degree} {phd} } },
   type .choice:,
-  type/thesis .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/type} {thesis} },
-  type/design .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/type} {design} },
-  type/proposal .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/type} {proposal} },
+  type .value_required:n = true,
+  type/thesis .code:n = { \wl_config_once:nn {thesis/type} { \prop_gput:Nnn \g_wl_config_prop {thesis/type} {thesis} } },
+  type/design .code:n = { \wl_config_once:nn {thesis/type} { \prop_gput:Nnn \g_wl_config_prop {thesis/type} {design} } },
+  type/proposal .code:n = { \wl_config_once:nn {thesis/type} { \prop_gput:Nnn \g_wl_config_prop {thesis/type} {proposal} } },
   anonymize .choice:,
-  anonymize/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/anonymize} {true} },
-  anonymize/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/anonymize} {false} },
+  anonymize .value_required:n = true,
+  anonymize/true .code:n = { \wl_config_once:nn {thesis/anonymize} { \prop_gput:Nnn \g_wl_config_prop {thesis/anonymize} {true} } },
+  anonymize/false .code:n = { \wl_config_once:nn {thesis/anonymize} { \prop_gput:Nnn \g_wl_config_prop {thesis/anonymize} {false} } },
 }
 \NewDocumentCommand \wlsetup { m } { \keys_set:nn {westlakeu} {#1} }
 \NewExpandableDocumentCommand \wlvalue { m } { \prop_item:Nn \g_wl_config_prop {#1} }
 \ExplSyntaxOff
+
+%% Conditional helpers take true and false branches.
+\newcommand\wl@ifanonymize[2]{\ifdefstring{\wl@anonymize}{true}{#1}{#2}}
+\newcommand\wl@ifdraft[2]{\ifdefstring{\wl@draft}{true}{#1}{#2}}
+\newcommand\wl@ifprint[2]{\ifdefstring{\wl@print}{true}{#1}{#2}}
+\newcommand\wl@ifverbose[2]{\ifwl@verbose #1\else #2\fi}
+\def\wl@anonymize{false}\def\wl@draft{false}\def\wl@print{false}
+
+%% Resolve the conventional asset directory from the compilation directory.
+\def\wl@assetdir{assets}
+
+\newcommand\wl@setassetdir[1]{\def\wl@assetdir{#1}}
+\newcommand\wlasset[1]{\wl@assetdir/#1}
+\newcommand\wlgraphicspath[1]{\graphicspath{#1{\wl@assetdir/}}}
+
+
+%% Compatibility setters; each delegates to the corresponding configuration key.
+\providecommand\name[1]{\wl@deprecated{\name}{\wlsetup}{1.1}\wlsetup{info={name={#1}}}}
+\providecommand\ID[1]{\wl@deprecated{\ID}{\wlsetup}{1.1}\wlsetup{info={id={#1}}}}
+\providecommand\school[1]{\wl@deprecated{\school}{\wlsetup}{1.1}\wlsetup{info={school={#1}}}}
+\providecommand\sender[1]{\wl@deprecated{\sender}{\wlsetup}{1.1}\wlsetup{letter={sender={#1}}}}
+\providecommand\recipient[1]{\wl@deprecated{\recipient}{\wlsetup}{1.1}\wlsetup{letter={recipient={#1}}}}
+
+%% Dependency checks share the package's error formatting.
+\newcommand\wl@require@kernel[1]{\@ifl@t@r\fmtversion{#1}{}{\wl@error{LaTeX kernel #1 or newer is required}{Update the TeX distribution.}}}
+\newcommand\wl@require@engine{\ifwl@xetex\else\wl@error{XeLaTeX or LuaLaTeX is required}{Compile with xelatex or lualatex.}\fi}
+\NewDocumentCommand\wl@require@package{m o}{%
+  \IfFileExists{#1.sty}{%
+    \IfNoValueTF{#2}{\RequirePackage{#1}}{\RequirePackage{#1}[#2]\@ifpackagelater{#1}{#2}{}{\wl@error{Package #1 version #2 or newer is required}{Update the package.}}}%
+  }{\wl@error{Required package #1 is missing}{Install the package and rebuild.}}%
+}
+
 
 %% ===================================================================
 %% Part 6 - Utilities
