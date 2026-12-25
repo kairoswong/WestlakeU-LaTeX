@@ -40,37 +40,37 @@
 \mode<presentation>
 
 %% ---- 2.1  Base colours ----
-\setbeamercolor*{normal text}         {fg=black,bg=white}
-\setbeamercolor*{alerted text}        {fg=wl-orange100}
-\setbeamercolor*{example text}        {fg=black}
-\setbeamercolor*{structure}           {fg=black}
+\setbeamercolor*{normal text}         {fg=wl-foreground,bg=wl-surface}
+\setbeamercolor*{alerted text}        {fg=wl-accent}
+\setbeamercolor*{example text}        {fg=wl-foreground}
+\setbeamercolor*{structure}           {fg=wl-foreground}
 
 %% ---- 2.2  Palettes ----
-\setbeamercolor*{palette primary}     {fg=black,bg=black!8}
-\setbeamercolor*{palette secondary}   {fg=black,bg=black!8}
-\setbeamercolor*{palette tertiary}    {fg=black,bg=black!8}
-\setbeamercolor*{palette quaternary}  {fg=black,bg=black!8}
+\setbeamercolor*{palette primary}     {fg=wl-foreground,bg=wl-canvas}
+\setbeamercolor*{palette secondary}   {fg=wl-foreground,bg=wl-canvas}
+\setbeamercolor*{palette tertiary}    {fg=wl-foreground,bg=wl-canvas}
+\setbeamercolor*{palette quaternary}  {fg=wl-foreground,bg=wl-canvas}
 
 %% ---- 2.3  Blocks ----
 \setbeamerfont{block title}           {size=\normalsize}
-\setbeamercolor*{block title}         {fg=white,bg=wl-blue100}
-\setbeamercolor{block title alerted}  {use=alerted text,fg=white,bg=wl-orange100}
-\setbeamercolor*{block title example} {fg=white,bg=wl-green100}
+\setbeamercolor*{block title}         {fg=wl-onprimary,bg=wl-primary}
+\setbeamercolor{block title alerted}  {use=alerted text,fg=wl-onprimary,bg=wl-accent}
+\setbeamercolor*{block title example} {fg=wl-onprimary,bg=wl-example}
 
-\setbeamercolor*{block body}          {fg=black,bg=wl-blue10}
-\setbeamercolor{block body alerted}   {parent=normal text,bg=wl-orange10}
-\setbeamercolor*{block body example}  {fg=black,bg=wl-green10}
+\setbeamercolor*{block body}          {fg=wl-foreground,bg=wl-primarybody}
+\setbeamercolor{block body alerted}   {parent=normal text,bg=wl-accentbody}
+\setbeamercolor*{block body example}  {fg=wl-foreground,bg=wl-examplebody}
 
 %% ---- 2.4  Item bullets ----
-\setbeamercolor*{item projected}      {fg=white,bg=wl-orange100}
+\setbeamercolor*{item projected}      {fg=wl-onprimary,bg=wl-accent}
 \setbeamercolor*{itemize item}        {fg=wl-orange70}
 \setbeamercolor*{itemize subitem}     {fg=wl-orange50}
 \setbeamercolor*{itemize subsubitem}  {fg=wl-orange50}
 
 %% ---- 2.5  Frame background ----
-\setbeamercolor*{background canvas}   {bg=black!8}
-\setbeamercolor*{background}          {bg=black!8}
-\AtBeginDocument{\pagecolor{black!8}}
+\setbeamercolor*{background canvas}   {bg=wl-canvas}
+\setbeamercolor*{background}          {bg=wl-canvas}
+\AtBeginDocument{\pagecolor{wl-canvas}}
 
 %% ---- 2.6  Global behaviour ----
 \setbeamercovered{invisible}
@@ -82,8 +82,8 @@
 %% 4  USER COMMANDS
 %% ===================================================================
 
-\def\titleimage#1{\def\@titleimage{#1}\wl@once{titleimage}}  \def\@titleimage{}
-\def\supervisor#1{\def\@supervisor{#1}\wl@once{supervisor}}  \def\@supervisor{}
+\def\titleimage#1{\wl@deprecated{\titleimage}{\wlsetup}{1.1}\wlsetup{beamer={titleimage={#1}}}}  \def\@titleimage{}
+\def\supervisor#1{\wl@deprecated{\supervisor}{\wlsetup}{1.1}\wlsetup{beamer={supervisor={#1}}}}  \def\@supervisor{}
 
 
 %% ===================================================================
@@ -112,7 +112,7 @@
 
   % Logo (top-left)
   \begin{textblock*}{30mm}(5mm,5mm)
-    \includegraphics[width=30mm]{logo.png}
+    \includegraphics[width=30mm]{\wlasset{logo.png}}
   \end{textblock*}
 
   % Title
@@ -171,7 +171,7 @@
      \pgfpathmoveto{\pgfpoint{1mm}{\paperheight-1mm}}
      \pgfpathlineto{\pgfpoint{\paperwidth-1mm}{\paperheight-1mm}}
      \pgfpathlineto{\pgfpoint{\paperwidth-1mm}{\wl@bottom}}}
-    \color{white}
+    \color{wl-surface}
     \pgfusepath{fill}
   \end{pgfpicture}%
 }
@@ -189,7 +189,7 @@
     \insertframetitle
   \end{textblock*}%
   \begin{textblock*}{20mm}(135mm,3mm)
-    \includegraphics[width=20mm]{logo.png}
+    \includegraphics[width=20mm]{\wlasset{logo.png}}
   \end{textblock*}%
 }
 

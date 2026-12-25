@@ -23,9 +23,9 @@
 
 %% ---- User information ----
 \renewcommand{\figurename}{Fig.}
-\newcommand{\name}{XXX XXX}
-\newcommand{\ID}{xxxxxx}
-\newcommand{\school}{Westlake University}
+\wlsetup{style={assetdir={../../assets}},
+  info={name={XXX XXX},id={xxxxxx},school={Westlake University},
+  title={Primary Title},subtitle={Subtitle},date={\today}}}
 
 \addbibresource{references.bib}
 
@@ -35,27 +35,21 @@
 \begin{document}
 \begin{titlepage}
     \centering
-    \includegraphics[width=0.42\textwidth]{../../assets/logo.png}
+    \includegraphics[width=0.42\textwidth]{\wlasset{logo.png}}
     \\[2.5cm]
-    \huge \textsc{Subtitle \\ Report}
+    \huge \textsc{\wlvalue{info/subtitle} \\ Report}
     \\[2.5cm]
     \HRule{0.5pt}
-    \huge \textbf{Primary Title}
+    \huge \textbf{\wlvalue{info/title}}
     \HRule{2pt}
     \\[2.5cm]
     \Large
-    Name: \name         \\[14pt]
-    Campus ID: \ID      \\[14pt]
-    \school             \\[14pt]
-    \today              \\[10pt]
+    Name: \wlvalue{info/name}         \\[14pt]
+    Campus ID: \wlvalue{info/id}      \\[14pt]
+    \wlvalue{info/school}             \\[14pt]
+    \wlvalue{info/date}              \\[10pt]
 \end{titlepage}
 
-%% Protect single-use commands after the title page
-\makeatletter
-\wl@once{name}
-\wl@once{ID}
-\wl@once{school}
-\makeatother
 
 %% ===================================================================
 %% Main body

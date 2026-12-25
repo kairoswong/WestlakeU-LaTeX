@@ -1,0 +1,7 @@
+\documentclass{article}
+\usepackage{westlakeu}
+\wlsetup{info={name={Unit Test}},style={theme=print,assetdir=assets},poster={columns=3}}
+\typeout{WL-UNIT-INFO=\wlvalue{info/name}}
+\typeout{WL-UNIT-THEME=\wlvalue{style/theme}}
+\typeout{WL-UNIT-COLUMNS=\wlvalue{poster/columns}}
+\begin{document}OK\end{document}

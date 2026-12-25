@@ -21,7 +21,7 @@
 %% ---- westlakeu.sty now handles font detection at \AtEndPreamble.
 %% ---- If you need custom fonts, set them AFTER loading westlakeu-beamer.
 
-\graphicspath{{figures/}{../../assets/}}
+\wlgraphicspath{{figures/}}
 
 %% ---- Hyperlinks ----
 \hypersetup{
@@ -46,14 +46,15 @@
 \colorlet{westlakeu-emph}{wl-blue100}
 \renewcommand{\emph}[1]{{\color{westlakeu-emph}#1}}
 
-\title{\textbf{Title}}
-\subtitle{\textbf{Subtitle}}
-\author{Kairos Wong}
-\institute{Westlake University}
-\supervisor{XXX}
-\date{\today}
-
-\titleimage{background.jpg}
+\wlsetup{style={assetdir={../../assets}},
+  info={title={Title},subtitle={Subtitle},name={Kairos Wong},
+  school={Westlake University},date={\today}},
+  beamer={supervisor={XXX},titleimage={\wlasset{background.jpg}}}}
+\title{\textbf{\wlvalue{info/title}}}
+\subtitle{\textbf{\wlvalue{info/subtitle}}}
+\author{\wlvalue{info/name}}
+\institute{\wlvalue{info/school}}
+\date{\wlvalue{info/date}}
 
 %% Bibliography (uncomment to enable)
 %% \usepackage[citestyle=authoryear,bibstyle=numeric,hyperref,backend=biber]{biblatex}

@@ -44,16 +44,13 @@
 \author{Kairos Wong \inst{1}}
 \institute[shortinst]{\inst{1} Westlake University}
 
-\footercontent{
+\wlsetup{style={assetdir={../../assets}},
+  poster={footer={
   \href{https://www.westlake.edu.cn}{\textbf{https://www.westlake.edu.cn}} \hfill
   \textbf{POSTER} \hfill
   \href{mailto:kairoswong@westlake.edu.cn}{\textbf{kairoswong@westlake.edu.cn}}
-}
-%% Protect poster-specific single-use commands
-\makeatletter
-\wl@once{footercontent}
-\makeatother
+}}}
 
-\logoleft{\includegraphics[height=4cm, keepaspectratio]{../../assets/logo.png}}
+\logoleft{\includegraphics[height=4cm, keepaspectratio]{\wlasset{logo.png}}}
 \input{content.tex}
 \end{document}

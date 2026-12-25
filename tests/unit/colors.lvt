@@ -1,0 +1,8 @@
+\documentclass{article}
+\usepackage{westlakeu}
+\wlsetup{style={theme=dark}}
+\makeatletter
+\typeout{WL-COLOR-THEME=\wl@color@theme}
+\typeout{WL-COLOR-PRIMARY=\wl@color@primary}
+\makeatother
+\begin{document}OK\end{document}

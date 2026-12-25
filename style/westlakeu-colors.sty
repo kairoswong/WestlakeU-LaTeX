@@ -1,0 +1,73 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{westlakeu-colors}[2026/12/25 WestlakeU colour themes]
+\RequirePackage{xcolor}
+\RequirePackage{kvoptions}
+\RequirePackage{etoolbox}
+\SetupKeyvalOptions{family=wlcolors,prefix=wlcolors@}
+\DeclareStringOption[light]{theme}
+\ProcessKeyvalOptions*
+\definecolor{wl-blue100}{HTML}{00498F}
+\definecolor{wl-blue70}{HTML}{4D80B1}
+\definecolor{wl-blue50}{HTML}{80A4C7}
+\definecolor{wl-blue30}{HTML}{B3C8DE}
+\definecolor{wl-blue15}{HTML}{D9E4F0}
+\definecolor{wl-blue10}{HTML}{EEF3F9}
+\definecolor{wl-orange100}{HTML}{F18B1C}
+\definecolor{wl-orange70}{HTML}{F5A84A}
+\definecolor{wl-orange50}{HTML}{F8BC71}
+\definecolor{wl-orange30}{HTML}{FBD19D}
+\definecolor{wl-orange15}{HTML}{FDE8CE}
+\definecolor{wl-orange10}{HTML}{FEF4E7}
+\definecolor{wl-green100}{HTML}{2E7D32}
+\definecolor{wl-green70}{HTML}{6BA86E}
+\definecolor{wl-green50}{HTML}{95C497}
+\definecolor{wl-green30}{HTML}{C0DFC1}
+\definecolor{wl-green15}{HTML}{E3F2E5}
+\definecolor{wl-green10}{HTML}{F0F8F1}
+\colorlet{westlakeblue}{wl-blue100}
+\colorlet{lightblue}{wl-blue10}
+\colorlet{lightorange}{wl-orange10}
+
+% Semantic colours are shared by both presentation styles.
+\def\wl@color@foreground{wl-foreground}
+\def\wl@color@background{wl-background}
+\def\wl@color@canvas{wl-canvas}
+\def\wl@color@surface{wl-surface}
+\def\wl@color@primary{wl-primary}
+\def\wl@color@accent{wl-accent}
+\def\wl@color@example{wl-example}
+\def\wl@color@onprimary{wl-onprimary}
+\def\wl@color@primarybody{wl-primarybody}
+\def\wl@color@accentbody{wl-accentbody}
+\def\wl@color@examplebody{wl-examplebody}
+\newcommand\wl@color@set[1]{%
+  \ifcsdef{wl@color@theme@#1}{%
+    \csuse{wl@color@theme@#1}\def\wl@color@theme{#1}%
+  }{\PackageError{westlakeu-colors}{Unknown theme '#1'}{Choose light, dark or print.}}%
+}
+\def\wl@color@theme@light{%
+  \colorlet{wl-foreground}{black}\colorlet{wl-background}{white}%
+  \colorlet{wl-canvas}{black!8}\colorlet{wl-surface}{white}%
+  \colorlet{wl-primary}{wl-blue100}\colorlet{wl-accent}{wl-orange100}%
+  \colorlet{wl-example}{wl-green100}\colorlet{wl-onprimary}{white}%
+  \colorlet{wl-primarybody}{wl-blue10}\colorlet{wl-accentbody}{wl-orange10}%
+  \colorlet{wl-examplebody}{wl-green10}%
+}
+\def\wl@color@theme@dark{%
+  \colorlet{wl-foreground}{white}\colorlet{wl-background}{black!90}%
+  \colorlet{wl-canvas}{black!95}\colorlet{wl-surface}{black!85}%
+  \colorlet{wl-primary}{wl-blue50}\colorlet{wl-accent}{wl-orange50}%
+  \colorlet{wl-example}{wl-green50}\colorlet{wl-onprimary}{black}%
+  \colorlet{wl-primarybody}{wl-blue100!35!black}\colorlet{wl-accentbody}{wl-orange100!25!black}%
+  \colorlet{wl-examplebody}{wl-green100!30!black}%
+}
+\def\wl@color@theme@print{%
+  \colorlet{wl-foreground}{black}\colorlet{wl-background}{white}%
+  \colorlet{wl-canvas}{white}\colorlet{wl-surface}{white}%
+  \colorlet{wl-primary}{black!80}\colorlet{wl-accent}{black!65}%
+  \colorlet{wl-example}{black!55}\colorlet{wl-onprimary}{white}%
+  \colorlet{wl-primarybody}{black!8}\colorlet{wl-accentbody}{black!8}%
+  \colorlet{wl-examplebody}{black!8}%
+}
+\expandafter\wl@color@set\expandafter{\wlcolors@theme}
+\endinput
