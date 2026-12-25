@@ -341,6 +341,171 @@
     urlcolor=blue
 }
 
+%% Structured configuration. Values are kept globally for template consumers.
+\RequirePackage{expl3}
+\ExplSyntaxOn
+\prop_new:N \g_wl_config_prop
+\msg_new:nnn { westlakeu } { invalid-columns } { Poster~columns~must~be~a~positive~integer;~got~'#1'. }
+\prop_gput:Nnn \g_wl_config_prop {info/name} {}
+\prop_gput:Nnn \g_wl_config_prop {info/id} {}
+\prop_gput:Nnn \g_wl_config_prop {info/school} {Westlake~University}
+\prop_gput:Nnn \g_wl_config_prop {info/department} {}
+\prop_gput:Nnn \g_wl_config_prop {info/email} {}
+\prop_gput:Nnn \g_wl_config_prop {info/title} {}
+\prop_gput:Nnn \g_wl_config_prop {info/subtitle} {}
+\prop_gput:Nnn \g_wl_config_prop {info/date} {\today}
+\prop_gput:Nnn \g_wl_config_prop {style/fontset} {auto}
+\prop_gput:Nnn \g_wl_config_prop {style/western} {auto}
+\prop_gput:Nnn \g_wl_config_prop {style/cjk} {auto}
+\prop_gput:Nnn \g_wl_config_prop {style/math} {auto}
+\prop_gput:Nnn \g_wl_config_prop {style/theme} {light}
+\prop_gput:Nnn \g_wl_config_prop {style/anonymize} {false}
+\prop_gput:Nnn \g_wl_config_prop {style/draft} {false}
+\prop_gput:Nnn \g_wl_config_prop {style/print} {false}
+\prop_gput:Nnn \g_wl_config_prop {style/verbose} {false}
+\prop_gput:Nnn \g_wl_config_prop {style/links} {colored}
+\prop_gput:Nnn \g_wl_config_prop {report/type} {course}
+\prop_gput:Nnn \g_wl_config_prop {report/course} {}
+\prop_gput:Nnn \g_wl_config_prop {report/instructor} {}
+\prop_gput:Nnn \g_wl_config_prop {report/term} {}
+\prop_gput:Nnn \g_wl_config_prop {beamer/aspectratio} {169}
+\prop_gput:Nnn \g_wl_config_prop {beamer/progress} {true}
+\prop_gput:Nnn \g_wl_config_prop {beamer/sectionpage} {true}
+\prop_gput:Nnn \g_wl_config_prop {beamer/numbering} {true}
+\prop_gput:Nnn \g_wl_config_prop {poster/size} {a0}
+\prop_gput:Nnn \g_wl_config_prop {poster/orientation} {portrait}
+\prop_gput:Nnn \g_wl_config_prop {poster/columns} {2}
+\prop_gput:Nnn \g_wl_config_prop {letter/style} {formal}
+\prop_gput:Nnn \g_wl_config_prop {letter/sender} {}
+\prop_gput:Nnn \g_wl_config_prop {letter/recipient} {}
+\prop_gput:Nnn \g_wl_config_prop {thesis/degree} {bachelor}
+\prop_gput:Nnn \g_wl_config_prop {thesis/type} {thesis}
+\prop_gput:Nnn \g_wl_config_prop {thesis/anonymize} {false}
+\ifwl@verbose \prop_gput:Nnn \g_wl_config_prop {style/verbose} {true} \fi
+\prop_gput:Nnx \g_wl_config_prop {style/theme} {\wl@color@theme}
+\keys_define:nn {westlakeu} {
+  info .code:n = { \keys_set:nn {westlakeu/info} {#1} },
+  style .code:n = { \keys_set:nn {westlakeu/style} {#1} },
+  report .code:n = { \keys_set:nn {westlakeu/report} {#1} },
+  beamer .code:n = { \keys_set:nn {westlakeu/beamer} {#1} },
+  poster .code:n = { \keys_set:nn {westlakeu/poster} {#1} },
+  letter .code:n = { \keys_set:nn {westlakeu/letter} {#1} },
+  thesis .code:n = { \keys_set:nn {westlakeu/thesis} {#1} },
+}
+\keys_define:nn {westlakeu/info} {
+  name .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/name} {#1} },
+  id .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/id} {#1} },
+  school .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/school} {#1} },
+  department .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/department} {#1} },
+  email .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/email} {#1} },
+  title .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/title} {#1} },
+  subtitle .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/subtitle} {#1} },
+  date .code:n = { \prop_gput:Nnn \g_wl_config_prop {info/date} {#1} },
+}
+\keys_define:nn {westlakeu/style} {
+  fontset .choice:,
+  fontset/auto .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {auto} },
+  fontset/windows .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {windows} },
+  fontset/mac .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {mac} },
+  fontset/linux .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {linux} },
+  fontset/overleaf .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {overleaf} },
+  fontset/fandol .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {fandol} },
+  fontset/none .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/fontset} {none} },
+  western .choice:,
+  western/auto .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/western} {auto} },
+  western/times .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/western} {times} },
+  western/libertinus .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/western} {libertinus} },
+  cjk .choice:,
+  cjk/auto .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/cjk} {auto} },
+  cjk/yahei .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/cjk} {yahei} },
+  cjk/songti .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/cjk} {songti} },
+  cjk/noto .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/cjk} {noto} },
+  cjk/fandol .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/cjk} {fandol} },
+  math .choice:,
+  math/auto .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/math} {auto} },
+  math/xits .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/math} {xits} },
+  math/stix2 .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/math} {stix2} },
+  math/libertinus .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/math} {libertinus} },
+  math/none .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/math} {none} },
+  theme .choice:,
+  theme/light .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/theme} {light} \wl@color@set{light} },
+  theme/dark .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/theme} {dark} \wl@color@set{dark} },
+  theme/print .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/theme} {print} \wl@color@set{print} },
+  anonymize .choice:,
+  anonymize/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/anonymize} {true} },
+  anonymize/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/anonymize} {false} },
+  draft .choice:,
+  draft/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/draft} {true} },
+  draft/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/draft} {false} },
+  print .choice:,
+  print/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/print} {true} },
+  print/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/print} {false} },
+  verbose .choice:,
+  verbose/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/verbose} {true} \wl@verbosetrue },
+  verbose/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/verbose} {false} \wl@verbosefalse },
+  links .choice:,
+  links/colored .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/links} {colored} \hypersetup{colorlinks=true,citecolor=blue,filecolor=blue,linkcolor=blue,urlcolor=blue} },
+  links/black .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/links} {black} \hypersetup{colorlinks=true,citecolor=black,filecolor=black,linkcolor=black,urlcolor=black} },
+  links/hidden .code:n = { \prop_gput:Nnn \g_wl_config_prop {style/links} {hidden} \hypersetup{hidelinks} },
+}
+\keys_define:nn {westlakeu/report} {
+  type .choice:,
+  type/course .code:n = { \prop_gput:Nnn \g_wl_config_prop {report/type} {course} },
+  type/paper .code:n = { \prop_gput:Nnn \g_wl_config_prop {report/type} {paper} },
+  type/proposal .code:n = { \prop_gput:Nnn \g_wl_config_prop {report/type} {proposal} },
+  type/lab .code:n = { \prop_gput:Nnn \g_wl_config_prop {report/type} {lab} },
+  course .code:n = { \prop_gput:Nnn \g_wl_config_prop {report/course} {#1} },
+  instructor .code:n = { \prop_gput:Nnn \g_wl_config_prop {report/instructor} {#1} },
+  term .code:n = { \prop_gput:Nnn \g_wl_config_prop {report/term} {#1} },
+}
+\keys_define:nn {westlakeu/beamer} {
+  aspectratio .choice:,
+  aspectratio/169 .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/aspectratio} {169} },
+  aspectratio/43 .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/aspectratio} {43} },
+  progress .choice:,
+  progress/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/progress} {true} },
+  progress/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/progress} {false} },
+  sectionpage .choice:,
+  sectionpage/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/sectionpage} {true} },
+  sectionpage/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/sectionpage} {false} },
+  numbering .choice:,
+  numbering/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/numbering} {true} },
+  numbering/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {beamer/numbering} {false} },
+}
+\keys_define:nn {westlakeu/poster} {
+  size .choice:,
+  size/a0 .code:n = { \prop_gput:Nnn \g_wl_config_prop {poster/size} {a0} },
+  size/a1 .code:n = { \prop_gput:Nnn \g_wl_config_prop {poster/size} {a1} },
+  size/a2 .code:n = { \prop_gput:Nnn \g_wl_config_prop {poster/size} {a2} },
+  orientation .choice:,
+  orientation/portrait .code:n = { \prop_gput:Nnn \g_wl_config_prop {poster/orientation} {portrait} },
+  orientation/landscape .code:n = { \prop_gput:Nnn \g_wl_config_prop {poster/orientation} {landscape} },
+  columns .code:n = { \regex_match:nnTF { \A [1-9][0-9]* \Z } {#1} { \prop_gput:Nnn \g_wl_config_prop {poster/columns} {#1} } { \msg_error:nnn {westlakeu} {invalid-columns} {#1} } },
+}
+\keys_define:nn {westlakeu/letter} {
+  style .choice:,
+  style/formal .code:n = { \prop_gput:Nnn \g_wl_config_prop {letter/style} {formal} },
+  style/casual .code:n = { \prop_gput:Nnn \g_wl_config_prop {letter/style} {casual} },
+  sender .code:n = { \prop_gput:Nnn \g_wl_config_prop {letter/sender} {#1} },
+  recipient .code:n = { \prop_gput:Nnn \g_wl_config_prop {letter/recipient} {#1} },
+}
+\keys_define:nn {westlakeu/thesis} {
+  degree .choice:,
+  degree/bachelor .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/degree} {bachelor} },
+  degree/master .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/degree} {master} },
+  degree/phd .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/degree} {phd} },
+  type .choice:,
+  type/thesis .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/type} {thesis} },
+  type/design .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/type} {design} },
+  type/proposal .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/type} {proposal} },
+  anonymize .choice:,
+  anonymize/true .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/anonymize} {true} },
+  anonymize/false .code:n = { \prop_gput:Nnn \g_wl_config_prop {thesis/anonymize} {false} },
+}
+\NewDocumentCommand \wlsetup { m } { \keys_set:nn {westlakeu} {#1} }
+\NewExpandableDocumentCommand \wlvalue { m } { \prop_item:Nn \g_wl_config_prop {#1} }
+\ExplSyntaxOff
+
 %% ===================================================================
 %% Part 6 - Utilities
 %% ===================================================================

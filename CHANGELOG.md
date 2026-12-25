@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 - Added a shared palette with light, dark, and print themes for presentation styles
+- Added structured configuration keys with defaults, validation, and a documented value accessor
 
 
 ## [v1.0.2] — 2026-12-25
