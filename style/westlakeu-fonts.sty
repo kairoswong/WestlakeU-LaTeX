@@ -1,0 +1,124 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{westlakeu-fonts}[2026/12/25 v1.0 WestlakeU font presets]
+% Example: \usepackage[fontset=overleaf,math=stix2]{westlakeu-fonts}
+\RequirePackage{iftex}
+\ifPDFTeX
+  \PackageError{westlakeu-fonts}{XeLaTeX or LuaLaTeX is required}{Use xelatex or lualatex.}
+  \expandafter\endinput
+\fi
+\RequirePackage{kvoptions}
+\SetupKeyvalOptions{family=wlfonts,prefix=wlfonts@}
+\DeclareStringOption[auto]{fontset}
+\DeclareStringOption[auto]{western}
+\DeclareStringOption[auto]{cjk}
+\DeclareStringOption[auto]{math}
+\ProcessKeyvalOptions*
+\RequirePackage{etoolbox}
+\RequirePackage{fontspec}
+\ifXeTeX
+  \RequirePackage{xeCJK}
+\else
+  \RequirePackage{luatexja-fontspec}
+  \let\setCJKmainfont\setmainjfont
+  \let\setCJKsansfont\setsansjfont
+\fi
+
+% Dispatch table also validates option values before any settings are applied.
+\newcommand\wlfonts@validate[2]{%
+  \ifcsdef{wlfonts@valid@#1@#2}{}{%
+    \PackageError{westlakeu-fonts}{Invalid #1 value '#2'}{Check the package option.}%
+  }%
+}
+\def\wlfonts@validitem#1{\csdef{wlfonts@valid@\wlfonts@axis @#1}{}}
+\def\wlfonts@axis{fontset}
+\forcsvlist{\wlfonts@validitem}{auto,windows,mac,linux,overleaf,fandol,none}
+\def\wlfonts@axis{western}
+\forcsvlist{\wlfonts@validitem}{auto,times,libertinus,texgyre,none}
+\def\wlfonts@axis{cjk}
+\forcsvlist{\wlfonts@validitem}{auto,yahei,songti,noto,fandol,none}
+\def\wlfonts@axis{math}
+\forcsvlist{\wlfonts@validitem}{auto,xits,stix2,libertinus,none}
+\wlfonts@validate{fontset}{\wlfonts@fontset}
+\wlfonts@validate{western}{\wlfonts@western}
+\wlfonts@validate{cjk}{\wlfonts@cjk}
+\wlfonts@validate{math}{\wlfonts@math}
+
+\ifdefstring{\wlfonts@fontset}{auto}{%
+  \IfFileExists{C:/Windows/Fonts/arial.ttf}{\def\wlfonts@fontset{windows}}{%
+    \IfFileExists{/System/Library/Fonts/Menlo.ttc}{\def\wlfonts@fontset{mac}}{\def\wlfonts@fontset{linux}}}%
+}{}
+\ifdefstring{\wlfonts@western}{auto}{%
+  \ifdefstring{\wlfonts@fontset}{none}{\def\wlfonts@western{none}}{%
+    \ifdefstring{\wlfonts@fontset}{overleaf}{\def\wlfonts@western{texgyre}}{\def\wlfonts@western{times}}}%
+}{}
+\def\wlfonts@map@windows{yahei}
+\def\wlfonts@map@mac{songti}
+\def\wlfonts@map@linux{noto}
+\def\wlfonts@map@overleaf{fandol}
+\def\wlfonts@map@fandol{fandol}
+\def\wlfonts@map@none{none}
+\ifdefstring{\wlfonts@cjk}{auto}{\edef\wlfonts@cjk{\csuse{wlfonts@map@\wlfonts@fontset}}}{}
+\ifdefstring{\wlfonts@math}{auto}{%
+  \ifdefstring{\wlfonts@fontset}{none}{\def\wlfonts@math{none}}{\def\wlfonts@math{xits}}%
+}{}
+
+\def\wlfonts@main{default}
+\def\wlfonts@sans{default}
+\def\wlfonts@mono{default}
+\def\wlfonts@cjkmain{default}
+\def\wlfonts@cjksans{default}
+\def\wlfonts@mathfont{default}
+\newcommand\wlfonts@choose[4]{%
+  \IfFontExistsTF{#2}{#1{#2}\def#3{#2}}{%
+    \PackageWarning{westlakeu-fonts}{Font '#2' not found; #4}%
+  }%
+}
+\newcommand\wlfonts@western@texgyre{%
+  \wlfonts@choose\setmainfont{TeX Gyre Termes}\wlfonts@main{keeping default serif}%
+  \wlfonts@choose\setsansfont{TeX Gyre Heros}\wlfonts@sans{keeping default sans}%
+  \wlfonts@choose\setmonofont{TeX Gyre Cursor}\wlfonts@mono{keeping default mono}%
+}
+\newcommand\wlfonts@western@times{%
+  \wlfonts@western@texgyre
+  \wlfonts@choose\setmainfont{Times New Roman}\wlfonts@main{using \wlfonts@main}%
+  \wlfonts@choose\setsansfont{Arial}\wlfonts@sans{using \wlfonts@sans}%
+  \wlfonts@choose\setmonofont{Courier New}\wlfonts@mono{using \wlfonts@mono}%
+}
+\newcommand\wlfonts@western@libertinus{%
+  \wlfonts@western@texgyre
+  \wlfonts@choose\setmainfont{Libertinus Serif}\wlfonts@main{using \wlfonts@main}%
+  \wlfonts@choose\setsansfont{Libertinus Sans}\wlfonts@sans{using \wlfonts@sans}%
+  \wlfonts@choose\setmonofont{Libertinus Mono}\wlfonts@mono{using \wlfonts@mono}%
+}
+\newcommand\wlfonts@western@none{}
+\newcommand\wlfonts@cjkpair[2]{%
+  \wlfonts@choose\setCJKmainfont{#1}\wlfonts@cjkmain{keeping default CJK main font}%
+  \wlfonts@choose\setCJKsansfont{#2}\wlfonts@cjksans{keeping default CJK sans font}%
+}
+\newcommand\wlfonts@cjk@yahei{\wlfonts@cjkpair{Microsoft YaHei}{Microsoft YaHei}}
+\newcommand\wlfonts@cjk@songti{\wlfonts@cjkpair{STSongti SC}{STHeiti SC}}
+\newcommand\wlfonts@cjk@noto{\wlfonts@cjkpair{Noto Serif CJK SC}{Noto Sans CJK SC}}
+\newcommand\wlfonts@cjk@fandol{\wlfonts@cjkpair{FandolSong-Regular.otf}{FandolHei-Regular.otf}}
+\newcommand\wlfonts@cjk@none{}
+\newcommand\wlfonts@math@none{}
+\newcommand\wlfonts@math@xits{\wlfonts@setmath{XITS Math}{STIX Two Math}}
+\csdef{wlfonts@math@stix2}{\wlfonts@setmath{STIX Two Math}{XITS Math}}
+\newcommand\wlfonts@math@libertinus{\wlfonts@setmath{Libertinus Math}{STIX Two Math}}
+\newcommand\wlfonts@setmath[2]{%
+  \IfFontExistsTF{#1}{\RequirePackage{unicode-math}\setmathfont{#1}\def\wlfonts@mathfont{#1}}{%
+    \PackageWarning{westlakeu-fonts}{Font '#1' not found; trying '#2'}%
+    \IfFontExistsTF{#2}{\RequirePackage{unicode-math}\setmathfont{#2}\def\wlfonts@mathfont{#2}}{%
+      \PackageWarning{westlakeu-fonts}{Font '#2' not found; keeping default math}%
+    }%
+  }%
+}
+\newcommand\wl@font@report{%
+  \typeout{WestlakeU fonts: fontset=\wlfonts@fontset; western=\wlfonts@western; cjk=\wlfonts@cjk; math=\wlfonts@math}%
+  \typeout{WestlakeU fonts: main=\wlfonts@main; sans=\wlfonts@sans; mono=\wlfonts@mono}%
+  \typeout{WestlakeU fonts: CJK main=\wlfonts@cjkmain; CJK sans=\wlfonts@cjksans; math=\wlfonts@mathfont}%
+}
+\csuse{wlfonts@western@\wlfonts@western}
+\csuse{wlfonts@cjk@\wlfonts@cjk}
+\csuse{wlfonts@math@\wlfonts@math}
+\wl@font@report
+\endinput
