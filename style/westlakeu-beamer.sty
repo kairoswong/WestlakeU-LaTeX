@@ -82,8 +82,8 @@
 %% 4  USER COMMANDS
 %% ===================================================================
 
-\def\titleimage#1{\def\@titleimage{#1}\wl@once{titleimage}}  \def\@titleimage{}
-\def\supervisor#1{\def\@supervisor{#1}\wl@once{supervisor}}  \def\@supervisor{}
+\def\titleimage#1{\wl@deprecated{\titleimage}{\wlsetup}{1.1}\wlsetup{beamer={titleimage={#1}}}}  \def\@titleimage{}
+\def\supervisor#1{\wl@deprecated{\supervisor}{\wlsetup}{1.1}\wlsetup{beamer={supervisor={#1}}}}  \def\@supervisor{}
 
 
 %% ===================================================================
@@ -112,7 +112,7 @@
 
   % Logo (top-left)
   \begin{textblock*}{30mm}(5mm,5mm)
-    \includegraphics[width=30mm]{logo.png}
+    \includegraphics[width=30mm]{\wlasset{logo.png}}
   \end{textblock*}
 
   % Title
@@ -189,7 +189,7 @@
     \insertframetitle
   \end{textblock*}%
   \begin{textblock*}{20mm}(135mm,3mm)
-    \includegraphics[width=20mm]{logo.png}
+    \includegraphics[width=20mm]{\wlasset{logo.png}}
   \end{textblock*}%
 }
 
