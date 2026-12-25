@@ -96,47 +96,8 @@
 \RequirePackage{listings}
 \RequirePackage{microtype}
 
-%% ===================================================================
-%% Part 2 - Colour palette
-%% ===================================================================
-%%
-%% Naming convention:  wl-{hue}{shade}
-%%   Hue:   blue, orange, green
-%%   Shade: 100 = pure, 70 -> 50 -> 30 -> 15 -> 10 = lightest
-%%   Aliases: westlakeblue / lightblue / lightorange
-%%
-%% The full palette is always defined here so that westlakeu.sty is
-%% self-contained.  Beamer and poster styles can either load this
-%% package or define their own subset (they share the same values).
-%%
-%% ---- Exploration Blue (primary) ----
-\definecolor{wl-blue100}{HTML}{00498F}
-\definecolor{wl-blue70}{HTML}{4D80B1}
-\definecolor{wl-blue50}{HTML}{80A4C7}
-\definecolor{wl-blue30}{HTML}{B3C8DE}
-\definecolor{wl-blue15}{HTML}{D9E4F0}
-\definecolor{wl-blue10}{HTML}{EEF3F9}
-
-%% ---- Questing Orange (accent) ----
-\definecolor{wl-orange100}{HTML}{F18B1C}
-\definecolor{wl-orange70}{HTML}{F5A84A}
-\definecolor{wl-orange50}{HTML}{F8BC71}
-\definecolor{wl-orange30}{HTML}{FBD19D}
-\definecolor{wl-orange15}{HTML}{FDE8CE}
-\definecolor{wl-orange10}{HTML}{FEF4E7}
-
-%% ---- Growing Green (example blocks) ----
-\definecolor{wl-green100}{HTML}{2E7D32}
-\definecolor{wl-green70}{HTML}{6BA86E}
-\definecolor{wl-green50}{HTML}{95C497}
-\definecolor{wl-green30}{HTML}{C0DFC1}
-\definecolor{wl-green15}{HTML}{E3F2E5}
-\definecolor{wl-green10}{HTML}{F0F8F1}
-
-%% ---- Cross-style aliases ----
-\colorlet{westlakeblue}{wl-blue100}
-\colorlet{lightblue}{wl-blue10}
-\colorlet{lightorange}{wl-orange10}
+%% Shared palette and semantic theme colours.
+\RequirePackage{westlakeu-colors}
 
 %% ===================================================================
 %% Part 3 - Font system (hierarchical, auto-detecting)
