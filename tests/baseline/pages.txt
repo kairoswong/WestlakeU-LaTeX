@@ -1,0 +1,4 @@
+report|1
+letter|1
+beamer|1
+poster|1

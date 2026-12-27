@@ -1,18 +1,22 @@
 param(
     [ValidateSet("all", "report", "letter", "beamer", "poster", "clean", "help")]
-    [string]$Target = "all"
+    [string]$Target = "all",
+    [ValidateSet("xelatex", "lualatex")][string]$Engine = "xelatex",
+    [string]$Template = "all",
+    [string]$Output = ".build",
+    [switch]$VerboseBuild
 )
 
 $ErrorActionPreference = "Stop"
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $ScriptDir = (Get-Item $ScriptDir).Parent.FullName
-$BuildDir = Join-Path $ScriptDir ".build"
+$BuildDir = if ([System.IO.Path]::IsPathRooted($Output)) { $Output } else { Join-Path $ScriptDir $Output }
 
 $LatexmkOptions = @(
-    "-xelatex",
+    "-$Engine",
     "-g",
-    "-silent",
+    $(if ($VerboseBuild) { "-verbose" } else { "-silent" }),
     "-interaction=nonstopmode",
     "-halt-on-error",
     "-synctex=1"
@@ -65,12 +69,9 @@ function Build-Template([string]$Name) {
     $env:TEXINPUTS = "${stylePath}//;${env:TEXINPUTS}"
 
     # Use subshell via cmd /c to cd and run latexmk reliably
-    $escapedStylePath = $stylePath -replace '\\', '/'
     $escapedBuildDir = ($templateBuildDir -replace '\\', '/')
-    $escapedMainTex = ($mainTex -replace '\\', '/')
-    $escapedDir = ($dir -replace '\\', '/')
 
-    $latexArgs = $LatexmkOptions + @("-outdir=${escapedBuildDir}") + , "main.tex"
+    $latexArgs = $LatexmkOptions + @("-outdir=${escapedBuildDir}", "main.tex")
 
     Push-Location $dir
     try {

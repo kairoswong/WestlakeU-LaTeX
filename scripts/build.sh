@@ -18,14 +18,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD_DIR="${SCRIPT_DIR}/.build"
 
 # ---------- LaTeX compilation settings ----------
-LATEXMK_OPTS=(
-    -xelatex          # Use XeLaTeX (supports Unicode & system fonts)
-    -g                # Force re-run even if up-to-date
-    -silent           # Less verbose output
-    -interaction=nonstopmode
-    -halt-on-error
-    -synctex=1
-)
+LATEX_ENGINE="xelatex"
+VERBOSE=false
+SELECTED_TEMPLATE="all"
+OUTPUT_DIR="${SCRIPT_DIR}/output"
+LATEXMK_OPTS=()
 
 # ---------- Helper functions ----------
 info()  { echo -e "\033[1;34m[INFO]\033[0m  $*"; }
@@ -64,6 +61,7 @@ check_prerequisites() {
 # ---------- Build one template ----------
 build_template() {
     local name="$1"
+    if [[ "${SELECTED_TEMPLATE}" != "all" && "${SELECTED_TEMPLATE}" != "${name}" ]]; then return; fi
     local dir="${SCRIPT_DIR}/src/${name}"
     local main_tex="${dir}/main.tex"
 
@@ -124,6 +122,35 @@ clean() {
 
 # ---------- Main ----------
 main() {
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --engine) LATEX_ENGINE="$2"; shift 2 ;;
+            --template) SELECTED_TEMPLATE="$2"; shift 2 ;;
+            --output) OUTPUT_DIR="$2"; shift 2 ;;
+            --verbose) VERBOSE=true; shift ;;
+            *) break ;;
+        esac
+    done
+    case "${LATEX_ENGINE}" in
+        xelatex|lualatex) ;;
+        *) err "Unsupported engine: ${LATEX_ENGINE}"; exit 2 ;;
+    esac
+    case "${SELECTED_TEMPLATE}" in
+        all|report|letter|beamer|poster) ;;
+        *) err "Unsupported template: ${SELECTED_TEMPLATE}"; exit 2 ;;
+    esac
+    if [[ "${OUTPUT_DIR}" != /* ]]; then
+        OUTPUT_DIR="${SCRIPT_DIR}/${OUTPUT_DIR}"
+    fi
+    BUILD_DIR="${OUTPUT_DIR}"
+    LATEXMK_OPTS=(
+        "-${LATEX_ENGINE}"
+        -g
+        "$(if $VERBOSE; then echo "-verbose"; else echo "-silent"; fi)"
+        -interaction=nonstopmode
+        -halt-on-error
+        -synctex=1
+    )
     case "${1:-all}" in
         all)
             check_prerequisites
