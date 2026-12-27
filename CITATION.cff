@@ -3,8 +3,8 @@ message: "If you use these templates in your work, please cite this repository."
 type: software
 title: "WestlakeU-LaTeX"
 abstract: "LaTeX templates for academic documents related to Westlake University."
-version: 1.0.1
-date-released: 2026-06-01
+version: 1.0.3
+date-released: 2026-12-27
 authors:
   - alias: kairoswong
     email: kairoswong@westlake.edu.cn
