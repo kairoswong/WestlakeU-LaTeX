@@ -1,7 +1,7 @@
 # WestlakeU-LaTeX
 
 [![License](https://img.shields.io/badge/license-LPPL--1.3c-blue)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v1.0.3-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.0.4-blue)](CHANGELOG.md)
 
 [简体中文](README.zh.md) | English
 
