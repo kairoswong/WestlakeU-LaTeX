@@ -1,7 +1,7 @@
 %% WestlakeU Poster Theme
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{westlakeu-poster}[2026-12-27 v1.0.3 WestlakeU Poster Theme]
+\ProvidesPackage{westlakeu-poster}[2026-12-27 v1.0.4 WestlakeU Poster Theme]
 
 %% ===================================================================
 %%                         CONVENTIONS
@@ -20,7 +20,13 @@
 %% 1  PACKAGES
 %% ===================================================================
 
+% Mathematical notation used by poster content.
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{amsfonts}
 \RequirePackage{exscale}
+
+% Poster layout helpers.
 \RequirePackage{ragged2e}
 \RequirePackage{changepage}
 \RequirePackage{calc}
@@ -36,22 +42,26 @@
 \setbeamercolor{structure}                {fg=wl-primary}
 \setbeamercolor{headline}                 {fg=wl-onprimary,bg=wl-primary}
 \setbeamercolor{headline rule}            {parent=palette tertiary}
-\setbeamercolor{block title}              {fg=wl-primary,bg=wl-surface}
-\setbeamercolor{block separator}          {bg=wl-foreground}
+\setbeamercolor{block title}              {fg=wl-primary,bg=wl-blue10}
+\setbeamercolor{block separator}          {bg=wl-blue100}
 \setbeamercolor{block body}               {fg=wl-foreground,bg=wl-surface}
-\setbeamercolor{block alerted title}      {fg=wl-primary,bg=wl-accentbody}
-\setbeamercolor{block alerted separator}  {bg=wl-foreground}
-\setbeamercolor{block alerted body}       {fg=wl-foreground,bg=wl-accentbody}
-\setbeamercolor{block example title}      {fg=wl-primary,bg=wl-primarybody}
-\setbeamercolor{block example separator}  {bg=wl-foreground}
-\setbeamercolor{block example body}       {fg=wl-foreground,bg=wl-primarybody}
-\setbeamercolor{heading}                  {fg=wl-foreground}
+\setbeamercolor{block alerted title}      {fg=wl-orange70,bg=wl-orange10}
+\setbeamercolor{block alerted separator}  {bg=wl-orange30}
+\setbeamercolor{block alerted body}       {fg=wl-foreground,bg=wl-surface}
+\setbeamercolor{block example title}      {fg=wl-green100,bg=wl-green15}
+\setbeamercolor{block example separator}  {bg=wl-blue30}
+\setbeamercolor{block example body}       {fg=wl-foreground,bg=wl-surface}
+\setbeamercolor{heading}                  {fg=wl-primary}
 \setbeamercolor{item}                     {fg=wl-primary}
+\setbeamercolor{itemize item}             {fg=wl-blue70}
+\setbeamercolor{itemize subitem}          {fg=wl-blue50}
+\setbeamercolor{itemize subsubitem}       {fg=wl-blue50}
 \setbeamercolor{bibliography item}        {fg=wl-foreground}
 \setbeamercolor{bibliography entry author}{fg=wl-foreground}
 \setbeamercolor{bibliography entry title} {fg=wl-foreground}
 \setbeamercolor{bibliography entry location}{fg=wl-foreground}
 \setbeamercolor{bibliography entry note}  {fg=wl-foreground}
+
 
 %% ===================================================================
 %% 3  FONTS
@@ -85,9 +95,9 @@
 
 % List spacing
 \def\@listi{\leftmargin\leftmarginii
-            \topsep 1ex
+            \topsep 1.2ex
             \parsep 0\p@ \@plus\p@
-            \itemsep 0.5ex}
+            \itemsep 0.7ex}
 
 % Itemize / enumerate icons
 \setbeamertemplate{itemize item}         {\raise0.5ex\hbox{\vrule width 0.5ex height 0.5ex}}
@@ -112,7 +122,7 @@
 %% ---- 5.1  Heading ----
 \newcommand\heading[1]{%
   \par\bigskip
-  {\usebeamerfont{heading}\usebeamercolor[fg]{heading}#1}\par\smallskip}
+  {\usebeamerfont{heading}\usebeamercolor[fg]{heading}#1}\par\medskip}
 
 %% ---- 5.2  Logo dimensions ----
 \newlength{\logoleftwidth}   \setlength{\logoleftwidth}{0cm}
@@ -130,7 +140,7 @@
   \addtolength{\logoleftwidth}{2cm}%
   \setlength{\maxlogowidth}{\maxof{\logoleftwidth}{\logorightwidth}}}
 
-%% ---- 5.3  Headline (three-column: logo-left | title+author+institute | logo-right) ----
+%% ---- 5.3  Headline (centred title with optional left or right logo) ----
 \setbeamertemplate{headline}{%
   \begin{beamercolorbox}{headline}
     \begin{columns}
@@ -163,28 +173,27 @@
 
 %% ---- 5.4  Block environments ----
 %%
-%% \wl@blockbegin{title-colour}{separator-colour}{body-colour}
-%%   Shared helper that renders the block title bar, a thin separator rule,
-%%   and wraps the body content.
-\newcommand{\wl@blockbegin}[3]{%
-  \begin{beamercolorbox}[colsep*=0ex,dp=2ex,center]{#1}
-    \vskip0pt\usebeamerfont{block title}\insertblocktitle\vskip-1.25ex
-    \begin{beamercolorbox}[colsep=0.025ex]{#2}\end{beamercolorbox}
+%% \wl@poster@block@begin{title-colour}{separator-colour}{body-colour}
+%%   Light title surfaces provide grouping without an extra separator line.
+\newcommand{\wl@poster@block@begin}[3]{%
+  \begin{beamercolorbox}[colsep*=0ex,dp=1.4ex,center]{#1}
+    \vskip0.25ex\usebeamerfont{block title}\insertblocktitle\vskip0.25ex
   \end{beamercolorbox}%
-  {\parskip0pt\par}\usebeamerfont{block body}\vskip-0.5ex
+  \vskip0.8ex%
+  {\parskip0pt\par}\usebeamerfont{block body}
   \begin{beamercolorbox}[colsep*=0ex]{#3}
-    \justifying\setlength{\parskip}{1ex}\vskip-2ex}
+    \justifying\setlength{\parskip}{1ex}\vskip-0.5ex}
 
-\setbeamertemplate{block begin}{\wl@blockbegin{block title}{block separator}{block body}}
+\setbeamertemplate{block begin}{\wl@poster@block@begin{block title}{block separator}{block body}}
 \setbeamertemplate{block end}{\end{beamercolorbox}\vskip0pt\vspace*{2ex}}
 
 \setbeamertemplate{block alerted begin}{%
-  \wl@blockbegin{block alerted title}{block alerted separator}{block alerted body}
+  \wl@poster@block@begin{block alerted title}{block alerted separator}{block alerted body}
   \begin{adjustwidth}{1ex}{1ex}}
 \setbeamertemplate{block alerted end}{\end{adjustwidth}\vskip1ex\end{beamercolorbox}\vskip0pt\vspace*{2ex}}
 
 \setbeamertemplate{block example begin}{%
-  \wl@blockbegin{block example title}{block example separator}{block example body}
+  \wl@poster@block@begin{block example title}{block example separator}{block example body}
   \begin{adjustwidth}{1ex}{1ex}}
 \setbeamertemplate{block example end}{\end{adjustwidth}\vskip1ex\end{beamercolorbox}\vskip0pt\vspace*{2ex}}
 

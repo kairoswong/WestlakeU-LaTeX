@@ -15,32 +15,40 @@
 \begin{frame}[t]
 \fontsize{32}{36}\selectfont
 
-%% ---- The first column ----
-\begin{columns}[t]
+%% ---- Full-width abstract ----
+\begin{columns}[t,totalwidth=\dimexpr 2\colwidth+3\sepwidth\relax]
+  \separatorcolumn
+  \begin{column}{\dimexpr 2\colwidth+\sepwidth\relax}
+    \begin{block}{Abstract}
+      This poster demonstrates how to use the \textbf{WestlakeU-LaTeX Poster Template} to create
+      professional academic posters. The template is built on the \texttt{beamerposter} package
+      and provides a clean, structured layout with customizable colors, fonts, and blocks.
+      This guide walks through the key features including section organization, typography,
+      mathematics, tables, algorithms, figures, and references.
+    \end{block}
+  \end{column}
+  \separatorcolumn
+\end{columns}
+
+\vspace{1.5ex}
+
+%% ---- Two-column content area ----
+\begin{columns}[t,totalwidth=\dimexpr 2\colwidth+3\sepwidth\relax]
 \separatorcolumn
 
 \begin{column}{\colwidth}
-  %% ---- Abstract ----
-  \begin{block}{Abstract}
-    This poster demonstrates how to use the \textbf{WestlakeU-LaTeX Poster Template} to create 
-    professional academic posters. The template is built on the \texttt{beamerposter} package 
-    and provides a clean, structured layout with customizable colors, fonts, and blocks. 
-    This guide walks through the key features including section organization, typography, 
-    mathematics, tables, algorithms, figures, and references.
-  \end{block}
-
  \begin{alertblock}{Key Features}
 
    This poster template offers the following capabilities:
 
    \begin{itemize}
-     \item \textbf{Multiple Block Types:} Use \texttt{block} for standard content, 
+     \item \textbf{Multiple Block Types:} Use \texttt{block} for standard content,
            \texttt{alertblock} for highlights, and \texttt{exampleblock} for examples.
 
-     \item \textbf{Flexible Layout:} Two-column design with adjustable column width 
+     \item \textbf{Flexible Layout:} Two-column design with adjustable column width
            and separator spacing via \texttt{\textbackslash colwidth} and \texttt{\textbackslash sepwidth}.
 
-     \item \textbf{Custom Branding:} Add logos via \texttt{\textbackslash logoleft} and 
+     \item \textbf{Custom Branding:} Add logos via \texttt{\textbackslash logoleft} and
            \texttt{\textbackslash logoright}, and set footer content with \texttt{\textbackslash footercontent}.
    \end{itemize}
 
@@ -66,13 +74,13 @@
     \heading{Referencing and Hyperlinks}
     Cite references using \texttt{\textbackslash cite} with keys from your \texttt{.bib} file. The template supports articles, books, websites, and conference papers. \\
     Referencing: Use \texttt{\textbackslash ref} to link to figures, tables, and equations. \\
-    Hyperlinks: Use \texttt{\textbackslash url} or \texttt{\textbackslash href} 
+    Hyperlinks: Use \texttt{\textbackslash url} or \texttt{\textbackslash href}
     for external links, e.g., \url{https://www.westlake.edu.cn}.
 
     %% ---- Mathematics ----
     \heading{Working with Mathematics}
-        \LaTeX\ excels at typesetting mathematical formulas. Use \textit{inline} mode 
-    (\texttt{\$...\$}) for inline expressions like $E=mc^2$, and \textit{display} 
+        \LaTeX\ excels at typesetting mathematical formulas. Use \textit{inline} mode
+    (\texttt{\$...\$}) for inline expressions like $E=mc^2$, and \textit{display}
     mode for numbered or unnumbered equations:
 
     \begin{equation}
@@ -133,7 +141,7 @@
       \end{tabular}
     \end{table}
 
-    Use the \texttt{figure} environment with \texttt{\textbackslash includegraphics} 
+    Use the \texttt{figure} environment with \texttt{\textbackslash includegraphics}
     to insert images. Below is an example:
 
     \begin{figure}
