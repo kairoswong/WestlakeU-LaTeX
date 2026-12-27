@@ -4,6 +4,25 @@ All notable changes to the WestlakeU-LaTeX templates are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.0.4] — 2026-12-27
+
+### Added
+- Added dual-engine l3build configuration and unit fixtures
+- Added configurable build script options
+- Added integration checks
+- Added distribution and Overleaf packages
+- Added preview generation and checksums
+- Added Makefile engineering targets
+- Added CI matrices, lint workflows, Dependabot, and release assets
+- Added CI, testing, and packaging documentation
+- Added Westlake University visual language documentation based on the visual identity guidelines
+
+### Changed
+- Synchronized style metadata, citation metadata, and README version badges
+
+### Fixed
+- Fixed Makefile packaging targets to select platform-specific commands
+
 
 ## [v1.0.3] — 2026-12-25
 
