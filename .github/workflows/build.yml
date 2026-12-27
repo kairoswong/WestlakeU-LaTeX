@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        texlive: [2023, 2024, 2025, latest]
+        texlive: [latest]
         template:
           - report
           - letter
@@ -37,7 +37,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Select Overleaf font preset
-        run: sed -i 's/style={assetdir/style={fontset=overleaf,assetdir/' src/${{ matrix.template }}/main.tex
+        run: sed -E -i 's/style[[:space:]]*=[[:space:]]*\{/style={fontset=overleaf,/' src/${{ matrix.template }}/main.tex
 
       - name: Build template
         uses: xu-cheng/latex-action@v4

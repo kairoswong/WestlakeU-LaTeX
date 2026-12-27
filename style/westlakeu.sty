@@ -124,7 +124,13 @@
 %% ===================================================================
 
 \RequirePackage{fontspec}
-\RequirePackage{xeCJK}
+\ifxetex
+  \RequirePackage{xeCJK}
+\else
+  \RequirePackage{luatexja-fontspec}
+  \let\setCJKmainfont\setmainjfont
+  \let\setCJKsansfont\setsansjfont
+\fi
 
 %% ---- 3.1  OS detection ----
 \newif\ifwl@os@windows
@@ -270,6 +276,31 @@
   \fi\fi
 }
 
+% \wl@set@font@overleaf
+%   Reproducible fonts for TeX Live and Overleaf builds.
+\newcommand\wl@set@font@overleaf{%
+  \IfFontExistsTF{TeX Gyre Termes}{%
+    \setmainfont{TeX Gyre Termes}%
+    \wl@info{Western serif: TeX Gyre Termes (Overleaf)}%
+  }{\wl@warning{TeX Gyre Termes not found; keeping default serif}}%
+  \IfFontExistsTF{TeX Gyre Heros}{%
+    \setsansfont{TeX Gyre Heros}%
+    \wl@info{Western sans: TeX Gyre Heros (Overleaf)}%
+  }{\wl@warning{TeX Gyre Heros not found; keeping default sans}}%
+  \IfFontExistsTF{TeX Gyre Cursor}{%
+    \setmonofont{TeX Gyre Cursor}%
+    \wl@info{Western mono: TeX Gyre Cursor (Overleaf)}%
+  }{\wl@warning{TeX Gyre Cursor not found; keeping default mono}}%
+  \IfFontExistsTF{FandolSong-Regular.otf}{%
+    \setCJKmainfont{FandolSong-Regular.otf}%
+    \wl@info{CJK main: FandolSong-Regular (Overleaf)}%
+  }{\wl@warning{FandolSong-Regular not found; keeping default CJK main}}%
+  \IfFontExistsTF{FandolHei-Regular.otf}{%
+    \setCJKsansfont{FandolHei-Regular.otf}%
+    \wl@info{CJK sans: FandolHei-Regular (Overleaf)}%
+  }{\wl@warning{FandolHei-Regular not found; keeping default CJK sans}}%
+}
+
 %% ---- 3.4  Math font presets ----
 %%
 %% Uses unicode-math for OpenType math fonts matching the chosen serif.
@@ -304,8 +335,17 @@
 %% ---- 3.5  Master auto-detection command ----
 \newcommand\wl@set@font@auto{%
   \wl@detect@os
-  \wl@set@font@western@
-  \wl@set@cjk@
+  \ifcsname wlvalue\endcsname
+    \edef\wl@fontset{\wlvalue{style/fontset}}%
+  \else
+    \def\wl@fontset{auto}%
+  \fi
+  \ifstrequal{\wl@fontset}{overleaf}{%
+    \wl@set@font@overleaf
+  }{%
+    \wl@set@font@western@
+    \wl@set@cjk@
+  }%
   \wl@set@math@auto
 }
 

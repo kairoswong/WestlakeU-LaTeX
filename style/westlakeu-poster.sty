@@ -69,11 +69,17 @@
 
 \usefonttheme{professionalfonts}
 
-\IfFontExistsTF{Arial}{%
-  \setsansfont{Arial}
-  \setmainfont{Arial}
+% Use fonts distributed with TeX Live so CI and Overleaf do not depend on
+% proprietary operating-system fonts.
+\IfFontExistsTF{TeX Gyre Heros}{%
+  \setsansfont{TeX Gyre Heros}%
 }{%
-  \setsansfont{TeX Gyre Heros}
+  \setsansfont{Latin Modern Sans}%
+}%
+\IfFontExistsTF{TeX Gyre Termes}{%
+  \setmainfont{TeX Gyre Termes}%
+}{%
+  \setmainfont{Latin Modern Roman}%
 }
 
 \setbeamerfont{headline title}     {size=\Huge,series=\bfseries}

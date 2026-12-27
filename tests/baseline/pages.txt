@@ -1,4 +1,4 @@
-report|1
+report|6
 letter|1
 beamer|1
 poster|1

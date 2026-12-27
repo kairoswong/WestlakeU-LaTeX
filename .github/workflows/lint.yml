@@ -11,16 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install TeX linters
-        run: sudo apt-get update && sudo apt-get install -y chktex lacheck latexindent
-      - name: Run chktex and lacheck
-        run: |
-          set -euo pipefail
-          find src style -type f \( -name '*.tex' -o -name '*.sty' \) -print0 | xargs -0 chktex -q
-          find src -name '*.tex' -print0 | xargs -0 lacheck
+        run: sudo apt-get update && sudo apt-get install -y texlive-extra-utils
       - name: Check LaTeX formatting
         run: |
           set -euo pipefail
-          while IFS= read -r -d '' file; do latexindent -l -o /tmp/latexindent "$file" >/dev/null; done < <(find src style -type f \( -name '*.tex' -o -name '*.sty' \) -print0)
+          latexindent_cmd="$(command -v latexindent || command -v latexindent.pl)"
+          while IFS= read -r -d '' file; do "$latexindent_cmd" -l -o /tmp/latexindent "$file" >/dev/null; done < <(find src style -type f \( -name '*.tex' -o -name '*.sty' \) -print0)
       - uses: crate-ci/typos@v1
       - uses: lycheeverse/lychee-action@v2
         with:

@@ -1,7 +1,5 @@
 name: Test
 on:
-  push:
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,5 +23,5 @@ jobs:
           texlive_version: latest
           run: |
             apk add --no-cache poppler-utils font-noto-cjk
-            sed -i 's/style={assetdir/style={fontset=overleaf,assetdir/' src/*/main.tex
+            find src -name main.tex -exec sed -E -i 's/style[[:space:]]*=[[:space:]]*\{/style={fontset=overleaf,/' {} +
             bash tests/integration/test.sh

@@ -62,8 +62,8 @@ lint:
 	@command -v typos >/dev/null && typos || true
 
 format:
-	@command -v latexindent >/dev/null || { echo 'latexindent is required'; exit 1; }
-	@find src style -type f \( -name '*.tex' -o -name '*.sty' \) -print0 | xargs -0 latexindent -w -l
+	@latexindent_cmd="$$(command -v latexindent || command -v latexindent.pl)" || { echo 'latexindent is required. Install texlive-extra-utils.'; exit 1; }; \
+	find src style -type f \( -name '*.tex' -o -name '*.sty' \) -print0 | xargs -0 "$$latexindent_cmd" -w -l
 
 doc:
 	@echo 'Documentation is maintained under docs/. See docs/config.md, docs/testing.md, and docs/packaging.md.'
