@@ -1,0 +1,28 @@
+name: Lint
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX linters
+        run: sudo apt-get update && sudo apt-get install -y chktex lacheck latexindent
+      - name: Run chktex and lacheck
+        run: |
+          set -euo pipefail
+          find src style -type f \( -name '*.tex' -o -name '*.sty' \) -print0 | xargs -0 chktex -q
+          find src -name '*.tex' -print0 | xargs -0 lacheck
+      - name: Check LaTeX formatting
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do latexindent -l -o /tmp/latexindent "$file" >/dev/null; done < <(find src style -type f \( -name '*.tex' -o -name '*.sty' \) -print0)
+      - uses: crate-ci/typos@v1
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress './**/*.md'
+          fail: true

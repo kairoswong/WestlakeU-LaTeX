@@ -14,26 +14,38 @@ concurrency:
 
 jobs:
   build:
-    name: Build ${{ matrix.template }}
+    name: TL ${{ matrix.texlive }} / ${{ matrix.engine }} / ${{ matrix.template }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
+        texlive: [2023, 2024, 2025, latest]
         template:
           - report
           - letter
           - beamer
           - poster
+        engine: [xelatex, lualatex]
+        exclude:
+          - engine: lualatex
+            template: beamer
+          - engine: lualatex
+            template: poster
 
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Select Overleaf font preset
+        run: sed -i 's/style={assetdir/style={fontset=overleaf,assetdir/' src/${{ matrix.template }}/main.tex
 
       - name: Build template
         uses: xu-cheng/latex-action@v4
         with:
           root_file: src/${{ matrix.template }}/main.tex
           working_directory: .
-          texlive_version: latest
-          latexmk_use_xelatex: true
+          texlive_version: ${{ matrix.texlive }}
+          latexmk_use_xelatex: ${{ matrix.engine == 'xelatex' }}
+          latexmk_use_lualatex: ${{ matrix.engine == 'lualatex' }}
+          extra_args: -interaction=nonstopmode -halt-on-error
           extra_system_packages: font-noto-cjk

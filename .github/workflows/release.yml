@@ -73,20 +73,13 @@ jobs:
               output.write(match.group(0).strip() + "\n")
           PY
 
-      - name: Prepare release assets
+      - name: Build release packages
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p dist
-          git archive \
-            --format=zip \
-            --prefix="WestlakeU-LaTeX-${GITHUB_REF_NAME}/" \
-            --output="dist/WestlakeU-LaTeX-${GITHUB_REF_NAME}-source.zip" \
-            HEAD
-          (
-            cd dist
-            sha256sum *.zip > SHA256SUMS
-          )
+          bash scripts/package.sh
+          cp output/*.pdf dist/
+          (cd dist && sha256sum *.zip *.pdf > SHA256SUMS)
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -98,4 +91,6 @@ jobs:
           fail_on_unmatched_files: true
           files: |
             dist/*.zip
+            dist/overleaf/*.zip
+            dist/*.pdf
             dist/SHA256SUMS

@@ -1,0 +1,29 @@
+name: Test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit:
+    name: l3build check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/texlive-action@v3
+        with:
+          texlive_version: latest
+          run: l3build check
+  integration:
+    name: XeLaTeX integration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/texlive-action@v3
+        with:
+          texlive_version: latest
+          run: |
+            apk add --no-cache poppler-utils font-noto-cjk
+            sed -i 's/style={assetdir/style={fontset=overleaf,assetdir/' src/*/main.tex
+            bash tests/integration/test.sh
