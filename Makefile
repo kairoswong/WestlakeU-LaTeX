@@ -15,11 +15,13 @@
 # Detect OS and select appropriate build script
 ifeq ($(OS),Windows_NT)
     BUILD_SCRIPT := powershell -ExecutionPolicy Bypass -File scripts/build.ps1
+    PACKAGE_SCRIPT := powershell -ExecutionPolicy Bypass -File scripts/package.ps1
     RM := Remove-Item -Force
     RMDIR := Remove-Item -Recurse -Force
     DETECT_OS := Windows
 else
     BUILD_SCRIPT := ./scripts/build.sh
+    PACKAGE_SCRIPT := ./scripts/package.sh
     RM := rm -f
     RMDIR := rm -rf
     DETECT_OS := $(shell uname -s)
@@ -67,10 +69,10 @@ doc:
 	@echo 'Documentation is maintained under docs/. See docs/config.md, docs/testing.md, and docs/packaging.md.'
 
 preview: all
-	@./scripts/preview.sh
+	@bash scripts/preview.sh
 
 dist:
-	@./scripts/package.sh
+	@$(PACKAGE_SCRIPT)
 
 overleaf:
 	@powershell -ExecutionPolicy Bypass -File scripts/package.ps1 -OverleafOnly
@@ -79,7 +81,7 @@ ctan:
 	@powershell -ExecutionPolicy Bypass -File scripts/package.ps1 -Ctan
 
 release-check:
-	@./scripts/package.sh
+	@$(PACKAGE_SCRIPT)
 	@test -s dist/checksums-sha256.txt
 	@grep -q 'westlakeu-latex-v' dist/checksums-sha256.txt
 
