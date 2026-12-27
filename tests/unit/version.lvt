@@ -1,0 +1,6 @@
+\documentclass{article}
+\usepackage{westlakeu}
+\makeatletter
+\typeout{WL-VERSION=\csname ver@westlakeu.sty\endcsname}
+\makeatother
+\begin{document}Version\end{document}

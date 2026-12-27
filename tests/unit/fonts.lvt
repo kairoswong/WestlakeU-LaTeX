@@ -1,0 +1,6 @@
+\documentclass{article}
+\usepackage[fontset=overleaf,western=texgyre,cjk=fandol,math=none]{westlakeu-fonts}
+\makeatletter
+\typeout{WL-FONTS=fontset=\wlfonts@fontset;western=\wlfonts@western;cjk=\wlfonts@cjk;math=\wlfonts@math}
+\makeatother
+\begin{document}Fonts\end{document}

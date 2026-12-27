@@ -1,7 +1,21 @@
 module = "westlakeu"
-checkengines = {"xetex"}
-checkruns = 1
-stdengine = "xetex"
-sourcefiles = {"style/*.sty"}
-typesetfiles = {}
+sourcefiles = { "style/*.sty" }
+installfiles = { "style/*.sty" }
+docfiles = { "README.md", "README.zh.md", "docs/*.md" }
+testfiledir = "tests/unit"
 testsuppdir = "tests/unit"
+checkengines = { "xetex", "luatex" }
+stdengine = "xetex"
+checkruns = 2
+packtdszip = true
+ctanreadme = "README.md"
+uploadconfig = {
+  pkg = "westlakeu",
+  version = "1.0.3",
+  author = "Kairos Wong",
+  uploader = "kairoswong@westlake.edu.cn",
+  email = "kairoswong@westlake.edu.cn",
+  summary = "Westlake University LaTeX templates",
+  topic = "latex,template",
+  ctanPath = "/macros/latex/contrib/westlakeu"
+}

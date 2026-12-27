@@ -1,0 +1,4 @@
+\documentclass{article}
+\usepackage{amsfonts}
+\usepackage{westlakeu}
+\begin{document}Conflict\end{document}

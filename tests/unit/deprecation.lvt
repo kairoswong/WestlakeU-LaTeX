@@ -1,0 +1,5 @@
+\documentclass{article}
+\usepackage{westlakeu}
+\name{Legacy Name}
+\typeout{WL-DEPRECATED=\wlvalue{info/name}}
+\begin{document}Deprecated\end{document}
