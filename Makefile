@@ -27,7 +27,7 @@ endif
 
 export DETECT_OS
 
-.PHONY: all report beamer poster letter clean help
+.PHONY: all report beamer poster letter clean test lint format doc preview dist overleaf ctan release-check help
 
 # ---- Build all ----
 all: report beamer poster letter
@@ -48,6 +48,40 @@ letter:
 # ---- Clean ----
 clean:
 	@$(BUILD_SCRIPT) clean
+
+test:
+	@$(BUILD_SCRIPT) clean
+	@$(BUILD_SCRIPT) all
+	@powershell -ExecutionPolicy Bypass -File tests/integration/test.ps1 -Engine xelatex -Template all -Output .build
+
+lint:
+	@command -v chktex >/dev/null && find src style -name '*.tex' -o -name '*.sty' | xargs chktex -q || true
+	@command -v lacheck >/dev/null && find src -name '*.tex' | xargs lacheck || true
+	@command -v typos >/dev/null && typos || true
+
+format:
+	@command -v latexindent >/dev/null || { echo 'latexindent is required'; exit 1; }
+	@find src style -type f \( -name '*.tex' -o -name '*.sty' \) -print0 | xargs -0 latexindent -w -l
+
+doc:
+	@echo 'Documentation is maintained under docs/. See docs/config.md, docs/testing.md, and docs/packaging.md.'
+
+preview: all
+	@./scripts/preview.sh
+
+dist:
+	@./scripts/package.sh
+
+overleaf:
+	@powershell -ExecutionPolicy Bypass -File scripts/package.ps1 -OverleafOnly
+
+ctan:
+	@powershell -ExecutionPolicy Bypass -File scripts/package.ps1 -Ctan
+
+release-check:
+	@./scripts/package.sh
+	@test -s dist/checksums-sha256.txt
+	@grep -q 'westlakeu-latex-v' dist/checksums-sha256.txt
 
 # ---- Help ----
 help:

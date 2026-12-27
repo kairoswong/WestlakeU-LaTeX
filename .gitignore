@@ -20,6 +20,7 @@ output/
 # Build output
 .build/
 .lua-test/
+dist/
 # CTAN build output
 ctan/**/*.zip
 ctan/**/*.sty
