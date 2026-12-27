@@ -10,7 +10,7 @@ jobs:
     name: l3build check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: xu-cheng/texlive-action@v3
         with:
           texlive_version: latest
@@ -19,7 +19,7 @@ jobs:
     name: XeLaTeX integration
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: xu-cheng/texlive-action@v3
         with:
           texlive_version: latest

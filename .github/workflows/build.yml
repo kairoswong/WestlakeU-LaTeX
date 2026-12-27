@@ -34,7 +34,7 @@ jobs:
 
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Select Overleaf font preset
         run: sed -i 's/style={assetdir/style={fontset=overleaf,assetdir/' src/${{ matrix.template }}/main.tex
