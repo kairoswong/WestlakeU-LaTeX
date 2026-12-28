@@ -42,10 +42,10 @@
 \setbeamercolor{structure}                {fg=wl-primary}
 \setbeamercolor{headline}                 {fg=wl-onprimary,bg=wl-primary}
 \setbeamercolor{headline rule}            {parent=palette tertiary}
-\setbeamercolor{block title}              {fg=wl-primary,bg=wl-blue10}
+\setbeamercolor{block title}              {fg=wl-blue100,bg=wl-blue10}
 \setbeamercolor{block separator}          {bg=wl-blue100}
 \setbeamercolor{block body}               {fg=wl-foreground,bg=wl-surface}
-\setbeamercolor{block alerted title}      {fg=wl-orange70,bg=wl-orange10}
+\setbeamercolor{block alerted title}      {fg=wl-orange100,bg=wl-orange10}
 \setbeamercolor{block alerted separator}  {bg=wl-orange30}
 \setbeamercolor{block alerted body}       {fg=wl-foreground,bg=wl-surface}
 \setbeamercolor{block example title}      {fg=wl-green100,bg=wl-green15}
@@ -153,7 +153,7 @@
       \begin{column}{\maxlogowidth}
         \vskip5ex\vspace*{\fill}%
         \ifdefined\insertlogoleft
-          \hspace{2cm}\raggedright\insertlogoleft\vspace*{\fill}%
+          \hspace*{\sepwidth}\raggedright\insertlogoleft\vspace*{\fill}%
         \fi
       \end{column}
       \begin{column}{\dimexpr\paperwidth-\maxlogowidth-\maxlogowidth}
