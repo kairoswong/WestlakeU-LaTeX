@@ -17,7 +17,7 @@ jobs:
           set -euo pipefail
           latexindent_cmd="$(command -v latexindent || command -v latexindent.pl)"
           while IFS= read -r -d '' file; do "$latexindent_cmd" -l -o /tmp/latexindent "$file" >/dev/null; done < <(find src style -type f \( -name '*.tex' -o -name '*.sty' \) -print0)
-      - uses: crate-ci/typos@v1
+      - uses: crate-ci/typos@v1.53.0
       - uses: lycheeverse/lychee-action@v2
         with:
           args: --verbose --no-progress './**/*.md'

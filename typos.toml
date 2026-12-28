@@ -1,0 +1,5 @@
+[default.extend-words]
+# TeX Gyre's font family name.
+Heros = "Heros"
+# Hexadecimal color digits in HTML color definitions.
+BA = "BA"
