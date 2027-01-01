@@ -25,6 +25,7 @@ jobs:
           - letter
           - beamer
           - poster
+          - note
         engine: [xelatex, lualatex]
         exclude:
           - engine: lualatex

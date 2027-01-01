@@ -8,36 +8,11 @@
 This repository contains LaTeX templates for creating documents related to Westlake University. The templates are designed to be user-friendly and customizable, helping you maintain a consistent and professional look across common academic documents.
 
 ## Preview
+LaTeX templates for Westlake University reports, presentations, posters, letters, and academic notes.
 
+[Click here to view 👆](https://kairoswong.github.io/WestlakeU-LaTeX/)
 
-| Template | Preview |
-|:--------:|:-------:|
-| **📊 Beamer** | <img src="assets/preview/beamer.jpg" width="50%" /> |
-| **✉️ Letter** | <img src="assets/preview/letter.jpg" width="50%" /> |
-| **🖼️ Poster** | <img src="assets/preview/poster.jpg" width="50%" /> |
-| **📝 Report** | <img src="assets/preview/report.jpg" width="50%" /> |
-
-## Project Structure
-
-```
-WestlakeU-LaTeX/
-├── src/              # Template source files
-│   ├── beamer/       # Beamer presentation template
-│   ├── letter/       # Letter template
-│   ├── poster/       # Poster template
-│   └── report/       # Report template
-├── output/           # Generated PDF files
-├── style/            # Shared style files (.sty)
-├── scripts/          # Build helper scripts
-├── assets/           # Logos, images, and previews
-├── tests/            # Cross-platform smoke tests
-├── .github/          # CI workflow, TeX dependencies, and community templates
-├── .latexmkrc        # Shared XeLaTeX and latexmk defaults
-├── Makefile          # Primary build entry (Linux/macOS)
-└── CHANGELOG.md      # Release notes
-```
-
-P.S. Feel free to contribute more templates!
+![WestlakeU-LaTeX website homepage](assets/web/homepage.png)
 
 ## Requirements
 
@@ -46,7 +21,6 @@ P.S. Feel free to contribute more templates!
 - XeLaTeX, Biber, and the common LaTeX packages used by the templates
 - Recommended fonts: Times New Roman, Arial, Courier New, Microsoft YaHei; plus Raleway and Lato for the poster template
 - A LaTeX editor (optional but recommended)
-- Basic familiarity with LaTeX syntax
 
 ## Building
 

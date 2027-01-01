@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for template in report letter beamer poster; do
+          for template in report letter beamer poster note; do
             pdf="output/${template}.pdf"
             test -s "${pdf}"
 

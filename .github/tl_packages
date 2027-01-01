@@ -9,6 +9,7 @@ float
 caption
 booktabs
 amsmath
+amscls
 amsfonts
 algorithms
 algorithmicx
