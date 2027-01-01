@@ -9,6 +9,7 @@
 #   make beamer   — Build beamer only
 #   make poster   — Build poster only
 #   make letter   — Build letter only
+#   make note     — Build the academic note
 #   make clean    — Remove auxiliary files and build artifacts
 #   make help     — Show this usage message
 
@@ -29,10 +30,10 @@ endif
 
 export DETECT_OS
 
-.PHONY: all report beamer poster letter clean test lint format doc preview dist overleaf ctan release-check help
+.PHONY: all report beamer poster letter note clean test lint format doc preview dist overleaf ctan release-check help
 
 # ---- Build all ----
-all: report beamer poster letter
+all: report beamer poster letter note
 
 # ---- Individual template targets ----
 report:
@@ -47,6 +48,9 @@ poster:
 letter:
 	@$(BUILD_SCRIPT) letter
 
+note:
+	@$(BUILD_SCRIPT) note
+
 # ---- Clean ----
 clean:
 	@$(BUILD_SCRIPT) clean
@@ -57,13 +61,13 @@ test:
 	@powershell -ExecutionPolicy Bypass -File tests/integration/test.ps1 -Engine xelatex -Template all -Output .build
 
 lint:
-	@command -v chktex >/dev/null && find src style -name '*.tex' -o -name '*.sty' | xargs chktex -q || true
+	@command -v chktex >/dev/null && find src style -name '*.tex' -o -name '*.sty' -o -name '*.cls' | xargs chktex -q || true
 	@command -v lacheck >/dev/null && find src -name '*.tex' | xargs lacheck || true
 	@command -v typos >/dev/null && typos || true
 
 format:
 	@latexindent_cmd="$$(command -v latexindent || command -v latexindent.pl)" || { echo 'latexindent is required. Install texlive-extra-utils.'; exit 1; }; \
-	find src style -type f \( -name '*.tex' -o -name '*.sty' \) -print0 | xargs -0 "$$latexindent_cmd" -w -l
+	find src style -type f \( -name '*.tex' -o -name '*.sty' -o -name '*.cls' \) -print0 | xargs -0 "$$latexindent_cmd" -w -l
 
 doc:
 	@echo 'Documentation is maintained under docs/. See docs/config.md, docs/testing.md, and docs/packaging.md.'
@@ -95,5 +99,6 @@ help:
 	@echo "  beamer    Build beamer presentation"
 	@echo "  poster    Build poster"
 	@echo "  letter    Build letter"
+	@echo "  note      Build the academic note"
 	@echo "  clean     Remove auxiliary files and build artifacts"
 	@echo "  help      Show this usage message"

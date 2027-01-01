@@ -2,7 +2,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 mkdir -p "$ROOT/assets/preview"
-for template in report letter beamer poster; do
+for template in report letter beamer poster note; do
     pdf="$ROOT/output/$template.pdf"
     [[ -s "$pdf" ]] || { echo "Missing $pdf. Run make all first." >&2; exit 1; }
     output="$ROOT/assets/preview/$template"

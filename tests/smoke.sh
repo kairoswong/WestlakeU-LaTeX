@@ -4,7 +4,7 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD_SCRIPT="${REPO_ROOT}/scripts/build.sh"
-TEMPLATES=(report letter beamer poster)
+TEMPLATES=(report letter beamer poster note)
 
 if ! command -v pdfinfo >/dev/null 2>&1; then
     echo "pdfinfo not found. Install poppler-utils or poppler first." >&2
