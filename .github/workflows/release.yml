@@ -73,14 +73,6 @@ jobs:
               output.write(match.group(0).strip() + "\n")
           PY
 
-      - name: Build release packages
-        shell: bash
-        run: |
-          set -euo pipefail
-          bash scripts/package.sh
-          cp output/*.pdf dist/
-          (cd dist && sha256sum *.zip *.pdf > SHA256SUMS)
-
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -88,9 +80,3 @@ jobs:
           tag_name: ${{ github.ref_name }}
           body_path: dist/release-notes.md
           prerelease: ${{ contains(github.ref_name, '-') }}
-          fail_on_unmatched_files: true
-          files: |
-            dist/*.zip
-            dist/overleaf/*.zip
-            dist/*.pdf
-            dist/SHA256SUMS
