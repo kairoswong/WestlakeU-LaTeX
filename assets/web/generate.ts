@@ -4,11 +4,13 @@ import path from "node:path";
 const web = import.meta.dirname;
 const output = process.argv[2] || web;
 const assets = process.argv[2] ? "." : "..";
+const latexWordmark = fs.readFileSync(path.join(web, "../logo/latex-wordmark.svg"), "utf8").trim();
 const templates = [
   ["beamer", "Presentation Slides", "16:9"],
   ["report", "Course Report", "A4"],
   ["poster", "Academic Poster", "A0"],
   ["letter", "Cover Letter", "A4"],
+  ["note", "Academic Notes", "A4"],
 ];
 const escape = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -45,7 +47,7 @@ const html = `<!doctype html>
   <section class="hero">
     <div class="container hero-inner">
       <div>
-        <p class="eyebrow">Westlake University · LaTeX Templates</p>
+        <p class="eyebrow">Westlake University · ${latexWordmark} Templates</p>
         <h1>Write once.<br><span>Look like Westlake.</span></h1>
         <a class="browse" href="#templates">View templates <span>→</span></a>
       </div>

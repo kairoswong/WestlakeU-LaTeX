@@ -1,0 +1,25 @@
+%% Project:  WestlakeU-LaTeX
+%% main.tex - Academic note main template
+%% content.tex - Body of the note
+
+\documentclass[11pt,a4paper]{westlakeu-note}
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[style=nature]{biblatex}
+\addbibresource{../report/references.bib}
+
+%% ---- Note information ----
+\wlsetup{style={assetdir={../../assets},theme=light},
+  info={title={Notes},
+    subtitle={WestlakeU-LaTeX},
+    name={Name},school={Westlake University},date={\today}}}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+\input{content.tex}
+\makebackcover
+\end{document}

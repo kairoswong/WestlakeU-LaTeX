@@ -26,6 +26,7 @@ a { color: inherit; }
 .hero { overflow: hidden; color: white; background: linear-gradient(130deg, #00386e, var(--blue) 52%, #326da5); }
 .hero-inner { min-height: 600px; display: grid; grid-template-columns: 1fr .95fr; align-items: center; gap: 46px; padding-block: 64px; }
 .eyebrow { margin: 0 0 15px; color: #b9d1e6; font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.latex-wordmark { width: auto; height: 1.15em; vertical-align: -.12em; }
 .hero h1 { margin: 0 0 22px; font-size: clamp(2.8rem, 6vw, 5.5rem); line-height: .98; letter-spacing: -.055em; }
 .hero h1 span { color: #ffd39f; }
 .browse { display: inline-flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 18px; border-radius: 999px; color: var(--blue); background: white; font-size: .9rem; font-weight: 800; text-decoration: none; box-shadow: 0 12px 28px rgba(0,0,0,.18); }

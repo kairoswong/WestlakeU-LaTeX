@@ -19,14 +19,21 @@ function New-FullZip([string]$Destination) {
 }
 
 if (-not $OverleafOnly) { New-FullZip (Join-Path $Dist "westlakeu-latex-v$Version.zip") }
-foreach ($template in @('report','beamer','poster','letter')) {
+foreach ($template in @('report','beamer','poster','letter','note')) {
+    $templateDir = Join-Path $Root "src/$template"
     $stage = Join-Path $Dist "_overleaf/$template"
     New-Item -ItemType Directory -Force $stage, (Join-Path $stage 'assets') | Out-Null
     Copy-Item (Join-Path $Root 'assets/*') (Join-Path $stage 'assets') -Recurse -Force -Exclude '*.pyc'
-    Copy-Item (Join-Path $Root 'style/*.sty') $stage -Force
-    Get-ChildItem (Join-Path $Root "src/$template") -File |
+    $figures = Join-Path $templateDir 'figures'
+    if (Test-Path -LiteralPath $figures -PathType Container) {
+        Copy-Item -LiteralPath $figures -Destination $stage -Recurse -Force
+    }
+    Get-ChildItem (Join-Path $Root 'style') -File |
+        Where-Object { $_.Extension -in @('.sty','.cls') } |
+        ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $stage -Force }
+    Get-ChildItem -LiteralPath $templateDir -File |
         Where-Object { $_.Extension -in @('.tex','.bib') } | ForEach-Object {
-            (Get-Content $_ -Raw).Replace('../../style/','').Replace('../../assets','assets') |
+            (Get-Content -LiteralPath $_.FullName -Raw -Encoding utf8).Replace('../../style/','').Replace('../../assets','assets') |
                 Set-Content (Join-Path $stage $_.Name) -Encoding utf8
         }
     Compress-Archive -Path (Join-Path $stage '*') -DestinationPath (Join-Path $Dist "overleaf/$template.zip") -Force

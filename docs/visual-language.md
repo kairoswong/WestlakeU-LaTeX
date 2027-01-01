@@ -1,6 +1,6 @@
 # Westlake University Visual Language
 
-Use this guide when preparing Westlake University reports, presentations, posters, and letters. It keeps colour, typography, layout, and logo treatment consistent across the templates.
+Use this guide when preparing Westlake University reports, presentations, posters, letters, and notes. It keeps colour, typography, layout, and logo treatment consistent across the templates.
 
 ## 1. Core character
 
@@ -127,6 +127,7 @@ Before submitting a new template page or visual component, check each item below
 | Shared configuration | `\wlsetup{style={...}}` |
 | Poster components | `style/westlakeu-poster.sty` |
 | Presentation components | `style/westlakeu-beamer.sty` |
+| Note typography and study aids | `style/westlakeu-note.cls` |
 
 These interfaces keep colour, font, and logo rules in one place. Content files should describe the content and structure without redefining brand colours or visual parameters in each `main.tex`.
 

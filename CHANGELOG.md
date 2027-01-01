@@ -4,6 +4,25 @@ All notable changes to the WestlakeU-LaTeX templates are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Added the `westlakeu-note` document class for academic notes
+- Added Note cover and back-cover artwork
+- Added updated preview images
+
+### Changed
+
+- Simplified the shared WestlakeU configuration and font handling
+- Updated the Report table examples and caption placement
+- Updated build, packaging, preview, and integration-test scripts
+- Updated the project homepage (webUI)
+- Updated GitHub Actions workflows
+
+### Removed
+- Removed the Dependabot configuration
+
 ## [v1.0.4] — 2026-12-27
 
 ### Added

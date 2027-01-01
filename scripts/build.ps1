@@ -1,10 +1,12 @@
 param(
-    [ValidateSet("all", "report", "letter", "beamer", "poster", "clean", "help")]
+    [ValidateSet("all", "report", "letter", "beamer", "poster", "note", "clean", "help")]
     [string]$Target = "all",
     [ValidateSet("xelatex", "lualatex")][string]$Engine = "xelatex",
+    [ValidateSet("all", "report", "letter", "beamer", "poster", "note")]
     [string]$Template = "all",
     [string]$Output = ".build",
-    [switch]$VerboseBuild
+    [switch]$VerboseBuild,
+    [switch]$Rebuild
 )
 
 $ErrorActionPreference = "Stop"
@@ -15,19 +17,19 @@ $BuildDir = if ([System.IO.Path]::IsPathRooted($Output)) { $Output } else { Join
 
 $LatexmkOptions = @(
     "-$Engine",
-    "-g",
     $(if ($VerboseBuild) { "-verbose" } else { "-silent" }),
     "-interaction=nonstopmode",
     "-halt-on-error",
     "-synctex=1"
 )
 
+
 function Write-Info($Message) { Write-Host "[INFO]  $Message" -ForegroundColor Blue }
 function Write-Ok($Message) { Write-Host "[OK]    $Message" -ForegroundColor Green }
 function Write-Warn($Message) { Write-Warning $Message }
 
 function Show-Usage {
-    Write-Host "Usage: .\scripts\build.ps1 [all | report | letter | beamer | poster | clean | help]"
+    Write-Host "Usage: .\scripts\build.ps1 [all | report | letter | beamer | poster | note | clean | help]"
     Write-Host ""
     Write-Host "Targets:"
     Write-Host "  all       Build all templates (default)"
@@ -35,8 +37,11 @@ function Show-Usage {
     Write-Host "  letter    Build letter template"
     Write-Host "  beamer    Build beamer presentation"
     Write-Host "  poster    Build poster"
+    Write-Host "  note      Build the academic note"
     Write-Host "  clean     Remove auxiliary files and build artifacts"
     Write-Host "  help      Show this usage message"
+    Write-Host ""
+    Write-Host "  -Rebuild  Force latexmk to rerun even when inputs are unchanged"
     Write-Host ""
     Write-Host "Outputs:"
     Write-Host "  PDFs: output/"
@@ -68,14 +73,23 @@ function Build-Template([string]$Name) {
     $stylePath = (Join-Path $ScriptDir "style") -replace '\\', '/'
     $env:TEXINPUTS = "${stylePath}//;${env:TEXINPUTS}"
 
-    # Use subshell via cmd /c to cd and run latexmk reliably
+    # latexmk cannot track the calendar date used by \today.
+    $stamp = Join-Path $templateBuildDir ".build-context"
+    $context = "$Engine $(Get-Date -Format yyyy-MM-dd)"
     $escapedBuildDir = ($templateBuildDir -replace '\\', '/')
 
-    $latexArgs = $LatexmkOptions + @("-outdir=${escapedBuildDir}", "main.tex")
+    $latexArgs = $LatexmkOptions
+    if ($Rebuild -or !(Test-Path $stamp) -or (Get-Content $stamp -Raw) -ne $context) {
+        $latexArgs += "-g"
+    }
+    $latexArgs += @("-outdir=${escapedBuildDir}", "main.tex")
 
     Push-Location $dir
     try {
         & latexmk @latexArgs
+        if ($LASTEXITCODE -ne 0) {
+            throw "latexmk failed for '$Name' with exit code $LASTEXITCODE."
+        }
     }
     finally {
         Pop-Location
@@ -85,6 +99,7 @@ function Build-Template([string]$Name) {
     $outputDir = Join-Path $ScriptDir "output"
     $destination = Join-Path $outputDir "$Name.pdf"
     if (Test-Path $pdf) {
+        Set-Content $stamp $context -Encoding ASCII -NoNewline
         New-Item -ItemType Directory -Force $outputDir | Out-Null
         Copy-Item $pdf $destination -Force
         Write-Ok "Created: $destination"
@@ -122,8 +137,10 @@ function Clean {
 switch ($Target) {
     "all" {
         Test-Prerequisites
-        foreach ($template in @("report", "letter", "beamer", "poster")) {
-            Build-Template $template
+        foreach ($name in @("report", "letter", "beamer", "poster", "note")) {
+            if ($Template -eq "all" -or $Template -eq $name) {
+                Build-Template $name
+            }
         }
     }
     "report" {
@@ -141,6 +158,10 @@ switch ($Target) {
     "poster" {
         Test-Prerequisites
         Build-Template "poster"
+    }
+    "note" {
+        Test-Prerequisites
+        Build-Template "note"
     }
     "clean" {
         Clean

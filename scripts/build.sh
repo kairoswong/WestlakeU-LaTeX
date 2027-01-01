@@ -8,6 +8,7 @@
 #   ./build.sh letter       # Build only letter
 #   ./build.sh beamer       # Build only beamer
 #   ./build.sh poster       # Build only poster
+#   ./build.sh note         # Build the academic note
 #   ./build.sh clean        # Remove auxiliary files
 #   ./build.sh help         # Show this usage message
 #
@@ -20,8 +21,9 @@ BUILD_DIR="${SCRIPT_DIR}/.build"
 # ---------- LaTeX compilation settings ----------
 LATEX_ENGINE="xelatex"
 VERBOSE=false
+REBUILD=false
 SELECTED_TEMPLATE="all"
-OUTPUT_DIR="${SCRIPT_DIR}/output"
+OUTPUT_DIR="${BUILD_DIR}"
 LATEXMK_OPTS=()
 
 # ---------- Helper functions ----------
@@ -32,7 +34,7 @@ err()   { echo -e "\033[1;31m[ERROR]\033[0m $*" >&2; }
 
 usage() {
     cat <<'EOF'
-Usage: ./scripts/build.sh [all | report | letter | beamer | poster | clean | help]
+Usage: ./scripts/build.sh [--rebuild] [all | report | letter | beamer | poster | note | clean | help]
 
 Targets:
   all       Build all templates (default)
@@ -40,8 +42,11 @@ Targets:
   letter    Build letter template
   beamer    Build beamer presentation
   poster    Build poster
+  note      Build the academic note
   clean     Remove auxiliary files and build artifacts
   help      Show this usage message
+
+  --rebuild  Force latexmk to rerun even when inputs are unchanged
 
 Outputs:
   PDFs: output/
@@ -73,17 +78,27 @@ build_template() {
     info "Building ${name} ..."
     mkdir -p "${BUILD_DIR}/${name}"
 
-    local style_path
-    case "$(uname -s)" in
-        CYGWIN*|MINGW*|MSYS*) style_path="$(cygpath -w "${SCRIPT_DIR}/style")" ;;
-        *) style_path="${SCRIPT_DIR}/style" ;;
-    esac
+    # latexmk cannot track the calendar date used by \today.
+    local stamp="${BUILD_DIR}/${name}/.build-context"
+    local context="${LATEX_ENGINE} $(date +%F)"
+    local opts=("${LATEXMK_OPTS[@]}")
+    if $REBUILD || [[ ! -f "$stamp" || "$(<"$stamp")" != "$context" ]]; then
+        opts+=(-g)
+    fi
 
-    export TEXINPUTS="${style_path}//:${TEXINPUTS:-}"
+    local style_path="${SCRIPT_DIR}/style"
+    local tex_path_separator=":"
+    case "$(uname -s)" in
+        CYGWIN*|MINGW*|MSYS*)
+            style_path="$(cygpath -m "$style_path")"
+            tex_path_separator=";"
+            ;;
+    esac
 
     (
         cd "${dir}"
-        latexmk "${LATEXMK_OPTS[@]}" \
+        TEXINPUTS="${style_path}//${tex_path_separator}${TEXINPUTS:-}" \
+            latexmk "${opts[@]}" \
             -outdir="${BUILD_DIR}/${name}" \
             main.tex
     )
@@ -92,6 +107,7 @@ build_template() {
     mkdir -p "${SCRIPT_DIR}/output"
     local pdf="${BUILD_DIR}/${name}/main.pdf"
     if [[ -f "${pdf}" ]]; then
+        printf '%s' "$context" > "$stamp"
         cp "${pdf}" "${SCRIPT_DIR}/output/${name}.pdf"
         ok "Created: ${SCRIPT_DIR}/output/${name}.pdf"
     else
@@ -128,6 +144,7 @@ main() {
             --template) SELECTED_TEMPLATE="$2"; shift 2 ;;
             --output) OUTPUT_DIR="$2"; shift 2 ;;
             --verbose) VERBOSE=true; shift ;;
+            --rebuild) REBUILD=true; shift ;;
             *) break ;;
         esac
     done
@@ -136,7 +153,7 @@ main() {
         *) err "Unsupported engine: ${LATEX_ENGINE}"; exit 2 ;;
     esac
     case "${SELECTED_TEMPLATE}" in
-        all|report|letter|beamer|poster) ;;
+        all|report|letter|beamer|poster|note) ;;
         *) err "Unsupported template: ${SELECTED_TEMPLATE}"; exit 2 ;;
     esac
     if [[ "${OUTPUT_DIR}" != /* ]]; then
@@ -145,7 +162,6 @@ main() {
     BUILD_DIR="${OUTPUT_DIR}"
     LATEXMK_OPTS=(
         "-${LATEX_ENGINE}"
-        -g
         "$(if $VERBOSE; then echo "-verbose"; else echo "-silent"; fi)"
         -interaction=nonstopmode
         -halt-on-error
@@ -158,6 +174,7 @@ main() {
             build_template "letter"
             build_template "beamer"
             build_template "poster"
+            build_template "note"
             ;;
         report)
             check_prerequisites
@@ -174,6 +191,10 @@ main() {
         poster)
             check_prerequisites
             build_template "poster"
+            ;;
+        note)
+            check_prerequisites
+            build_template "note"
             ;;
         clean)
             clean

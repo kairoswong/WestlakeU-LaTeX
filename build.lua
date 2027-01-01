@@ -1,6 +1,6 @@
 module = "westlakeu"
-sourcefiles = { "style/*.sty" }
-installfiles = { "style/*.sty" }
+sourcefiles = { "style/*.sty", "style/*.cls" }
+installfiles = { "style/*.sty", "style/*.cls" }
 docfiles = { "README.md", "README.zh.md", "docs/*.md" }
 testfiledir = "tests/unit"
 testsuppdir = "tests/unit"

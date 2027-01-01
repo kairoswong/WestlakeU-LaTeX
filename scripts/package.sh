@@ -23,14 +23,19 @@ def zip_tree(source: Path, target: Path):
 
 zip_tree(root, dist / f'westlakeu-latex-v{version}.zip')
 
-for template in ('report', 'beamer', 'poster', 'letter'):
+for template in ('report', 'beamer', 'poster', 'letter', 'note'):
+    template_dir = root / 'src' / template
     staging = dist / '_overleaf' / template
     staging.mkdir(parents=True)
     shutil.copytree(root / 'assets', staging / 'assets',
                     ignore=shutil.ignore_patterns('preview', '__pycache__', '*.pyc'))
-    for style in (root / 'style').glob('*.sty'):
-        shutil.copy2(style, staging / style.name)
-    for source in (root / 'src' / template).glob('*'):
+    figures = template_dir / 'figures'
+    if figures.is_dir():
+        shutil.copytree(figures, staging / 'figures')
+    for style in (root / 'style').iterdir():
+        if style.is_file() and style.suffix in {'.sty', '.cls'}:
+            shutil.copy2(style, staging / style.name)
+    for source in template_dir.iterdir():
         if source.is_file() and source.suffix in {'.tex', '.bib'}:
             text = source.read_text(encoding='utf-8')
             text = text.replace('../../style/', '').replace('../../assets', 'assets')

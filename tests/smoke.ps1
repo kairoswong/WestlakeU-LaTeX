@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 
 $RepoRoot = (Get-Item (Split-Path -Parent $MyInvocation.MyCommand.Path)).Parent.FullName
 $BuildScript = Join-Path $RepoRoot "scripts\build.ps1"
-$Templates = @("report", "letter", "beamer", "poster")
+$Templates = @("report", "letter", "beamer", "poster", "note")
 
 if (-not (Get-Command pdfinfo -ErrorAction SilentlyContinue)) {
     throw "pdfinfo not found. Install Poppler and add pdfinfo to PATH."
