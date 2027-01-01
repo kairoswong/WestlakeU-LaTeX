@@ -23,7 +23,7 @@
   \let\setCJKsansfont\setsansjfont
 \fi
 
-% Dispatch table also validates option values before any settings are applied.
+% Validate option values.
 \newcommand\wlfonts@validate[2]{%
   \ifcsdef{wlfonts@valid@#1@#2}{}{%
     \PackageError{westlakeu-fonts}{Invalid #1 value '#2'}{Check the package option.}%
@@ -43,11 +43,17 @@
 \wlfonts@validate{cjk}{\wlfonts@cjk}
 \wlfonts@validate{math}{\wlfonts@math}
 
+% Resolve automatic fontset and dependent defaults.
 \ifdefstring{\wlfonts@fontset}{auto}{%
-  \IfFileExists{C:/Windows/Fonts/arial.ttf}{\def\wlfonts@fontset{windows}}{%
-    \IfFileExists{/System/Library/Fonts/Menlo.ttc}{\def\wlfonts@fontset{mac}}{\def\wlfonts@fontset{linux}}}%
+\ifdefstring{\wlfonts@fontset}{auto}{%
+  \IfFontExistsTF{Microsoft YaHei}{\def\wlfonts@fontset{windows}}{%
+    \IfFontExistsTF{STSongti SC}{\def\wlfonts@fontset{mac}}{%
+      \IfFontExistsTF{PingFang SC}{\def\wlfonts@fontset{mac}}{%
+        \def\wlfonts@fontset{linux}%
+      }%
+    }%
+  }%
 }{}
-\ifdefstring{\wlfonts@western}{auto}{%
   \ifdefstring{\wlfonts@fontset}{none}{\def\wlfonts@western{none}}{%
     \ifdefstring{\wlfonts@fontset}{overleaf}{\def\wlfonts@western{texgyre}}{\def\wlfonts@western{times}}}%
 }{}
@@ -62,6 +68,7 @@
   \ifdefstring{\wlfonts@fontset}{none}{\def\wlfonts@math{none}}{\def\wlfonts@math{xits}}%
 }{}
 
+% Named font presets and availability checks.
 \def\wlfonts@main{default}
 \def\wlfonts@sans{default}
 \def\wlfonts@mono{default}
@@ -117,6 +124,7 @@
   \typeout{WestlakeU fonts: main=\wlfonts@main; sans=\wlfonts@sans; mono=\wlfonts@mono}%
   \typeout{WestlakeU fonts: CJK main=\wlfonts@cjkmain; CJK sans=\wlfonts@cjksans; math=\wlfonts@mathfont}%
 }
+% Apply font presets and report the resolved fonts.
 \csuse{wlfonts@western@\wlfonts@western}
 \csuse{wlfonts@cjk@\wlfonts@cjk}
 \csuse{wlfonts@math@\wlfonts@math}
